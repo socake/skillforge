@@ -7,7 +7,7 @@
 
 ## Why it exists
 
-cc-skillkit has two jobs: a curated portfolio of skills I wrote (`plugins/`), and a portable
+skillforge has two jobs: a curated portfolio of skills I wrote (`plugins/`), and a portable
 kit I can pull onto any machine. This folder serves only the second job, for skills I didn't
 write but want to carry around. Keeping them here — separate, labelled, and unregistered —
 keeps the portfolio honest.
@@ -20,7 +20,7 @@ keeps the portfolio honest.
 
 ## Using these
 
-These are **not** installed by `claude plugin install ops-toolkit@cc-skillkit` (they aren't part
+These are **not** installed by `claude plugin install sentinel@skillforge` (they aren't part
 of any plugin). To use one, copy the folder into a project's `.claude/skills/` or your
 `~/.claude/skills/`:
 
