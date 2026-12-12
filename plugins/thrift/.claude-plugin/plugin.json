@@ -1,0 +1,20 @@
+{
+  "name": "thrift",
+  "description": "Cloud cost and least-privilege auditing: find AWS waste ranked by monthly savings, and over-broad IAM / RAM grants ranked by risk. Read-only.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wenzhuo Huang"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/socake/skillforge",
+  "repository": "https://github.com/socake/skillforge",
+  "keywords": [
+    "finops",
+    "cost-optimization",
+    "aws",
+    "aliyun",
+    "iam",
+    "least-privilege",
+    "cloud-governance"
+  ]
+}
