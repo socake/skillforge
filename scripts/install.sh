@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 #
-# Install cc-skillkit into Claude Code on the current machine.
+# Install skillforge into Claude Code on the current machine.
 #
 # Two modes, same command:
 #   Local  (default): registers this checkout as a marketplace by path.
 #   Remote (CI / fresh box, no clone needed):
-#       CC_SKILLKIT_SOURCE=socake/cc-skillkit ./scripts/install.sh
+#       SKILLFORGE_SOURCE=socake/skillforge ./scripts/install.sh
 #
 # Idempotent: safe to re-run; updates instead of failing if already present.
 set -euo pipefail
@@ -19,8 +19,8 @@ command -v jq     >/dev/null 2>&1 || { echo "✗ 'jq' not found. Install jq (bre
 [ -f "$MANIFEST" ] || { echo "✗ marketplace.json not found at $MANIFEST" >&2; exit 1; }
 
 MARKETPLACE="$(jq -r '.name' "$MANIFEST")"
-SOURCE="${CC_SKILLKIT_SOURCE:-$ROOT}"   # local path by default; export to a GitHub repo for clone-free install
-SCOPE="${CC_SKILLKIT_SCOPE:-user}"      # user | project | local
+SOURCE="${SKILLFORGE_SOURCE:-${CC_SKILLKIT_SOURCE:-$ROOT}}"   # local path by default; export to a GitHub repo for clone-free install
+SCOPE="${SKILLFORGE_SCOPE:-${CC_SKILLKIT_SCOPE:-user}}"      # user | project | local
 
 echo "▶ marketplace : $MARKETPLACE"
 echo "▶ source      : $SOURCE"

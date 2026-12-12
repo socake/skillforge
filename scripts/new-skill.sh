@@ -4,7 +4,7 @@
 #
 #   ./scripts/new-skill.sh <skill-name> [plugin-name]
 #
-# Defaults plugin-name to "ops-toolkit". Enforces kebab-case naming and
+# Defaults plugin-name to "sentinel". Enforces kebab-case naming and
 # writes a SKILL.md with valid frontmatter so CI passes out of the box.
 set -euo pipefail
 
@@ -12,7 +12,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 NAME="${1:-}"
-PLUGIN="${2:-ops-toolkit}"
+PLUGIN="${2:-sentinel}"
 
 [ -n "$NAME" ] || { echo "usage: $0 <skill-name> [plugin-name]" >&2; exit 1; }
 [[ "$NAME" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || { echo "✗ skill name must be kebab-case (e.g. helm-values-review)" >&2; exit 1; }

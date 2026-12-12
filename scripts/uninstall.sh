@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Remove cc-skillkit from Claude Code on the current machine.
+# Remove skillforge from Claude Code on the current machine.
 # Uninstalls every plugin declared in the manifest, then drops the marketplace.
 set -euo pipefail
 
