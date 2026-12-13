@@ -98,7 +98,7 @@ $EDITOR plugins/sentinel/skills/my-skill/SKILL.md
 - **带版本 · 经校验** —— 每个插件语义化版本;[CI](.github/workflows/validate.yml) 在每次 push 校验每个技能的 frontmatter、命名和 manifest。
 - **一条命令的生命周期** —— 安装 · 更新 · 卸载 · 启用 · 禁用,全走官方 `claude plugin` CLI。
 
-设计与权衡见 [`docs/design.md`](docs/design.md)。
+设计与权衡见 [`docs/design.md`](docs/design.md);图解见 [`docs/diagrams/`](docs/diagrams/)。
 
 ## 仓库布局
 

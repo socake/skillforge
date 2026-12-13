@@ -104,7 +104,7 @@ Authoring conventions live in [`CLAUDE.md`](CLAUDE.md); CI enforces them.
 - **One-command lifecycle** — install / update / uninstall / enable / disable via
   the official `claude plugin` CLI.
 
-Design notes and trade-offs: [`docs/design.md`](docs/design.md).
+Design notes and trade-offs: [`docs/design.md`](docs/design.md). Diagrams: [`docs/diagrams/`](docs/diagrams/).
 
 ## Repository layout
 

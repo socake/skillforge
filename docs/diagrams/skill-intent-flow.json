@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "今天装的 6 个 skill · 意图流",
+    "locale": "zh-CN",
+    "quality_profile": "showcase",
+    "output": "skill-intent-flow.html"
+  },
+  "lanes": [
+    {
+      "id": "align",
+      "label": "意图与对齐"
+    },
+    {
+      "id": "build",
+      "label": "动手实现"
+    },
+    {
+      "id": "learn",
+      "label": "复盘与固化"
+    }
+  ],
+  "phases": [
+    {
+      "id": "enter",
+      "label": "接住意图",
+      "fromCol": 0,
+      "toCol": 0
+    },
+    {
+      "id": "clarify",
+      "label": "说清 / 问透",
+      "fromCol": 1,
+      "toCol": 2,
+      "variant": "emphasis"
+    },
+    {
+      "id": "execute",
+      "label": "写代码",
+      "fromCol": 3,
+      "toCol": 3
+    },
+    {
+      "id": "improve",
+      "label": "复盘 → 固化",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "user",
+    "iyow",
+    "grilling",
+    "tdd",
+    "retro",
+    "correct"
+  ],
+  "nodes": [
+    {
+      "id": "user",
+      "lane": "align",
+      "col": 0,
+      "type": "external",
+      "label": "用户意图",
+      "sublabel": "一句需求 / 一个想法",
+      "width": 132
+    },
+    {
+      "id": "iyow",
+      "lane": "align",
+      "col": 1,
+      "type": "frontend",
+      "label": "in-your-own-words",
+      "sublabel": "复述目标 · 问题 · 假设",
+      "tag": "仅显式",
+      "width": 132
+    },
+    {
+      "id": "grilling",
+      "lane": "align",
+      "col": 2,
+      "type": "backend",
+      "label": "grilling",
+      "sublabel": "设计树 · 分轮盘问",
+      "tag": "自动触发",
+      "width": 132
+    },
+    {
+      "id": "tdd",
+      "lane": "build",
+      "col": 3,
+      "type": "backend",
+      "label": "tdd",
+      "sublabel": "red → green · 只测 seam",
+      "tag": "自动触发",
+      "width": 132
+    },
+    {
+      "id": "retro",
+      "lane": "learn",
+      "col": 4,
+      "type": "messagebus",
+      "label": "retro",
+      "sublabel": "会话复盘 → 环境改进",
+      "tag": "仅显式",
+      "width": 132
+    },
+    {
+      "id": "correct",
+      "lane": "learn",
+      "col": 5,
+      "type": "security",
+      "label": "correct",
+      "sublabel": "架构→类型→lint→测试",
+      "tag": "仅显式",
+      "width": 132
+    },
+    {
+      "id": "wfa",
+      "lane": "learn",
+      "col": 2,
+      "type": "database",
+      "label": "writing-for-agents",
+      "sublabel": "写 skill / AGENTS 的规则",
+      "tag": "被依赖",
+      "width": 132
+    }
+  ],
+  "edges": [
+    {
+      "id": "u-iyow",
+      "from": "user",
+      "to": "iyow",
+      "label": "需求有多解",
+      "variant": "default"
+    },
+    {
+      "id": "u-tdd",
+      "from": "user",
+      "to": "tdd",
+      "label": "需求已经清楚",
+      "variant": "dashed",
+      "role": "branch"
+    },
+    {
+      "id": "iyow-grill",
+      "from": "iyow",
+      "to": "grilling",
+      "label": "理解已对齐",
+      "variant": "emphasis"
+    },
+    {
+      "id": "grill-tdd",
+      "from": "grilling",
+      "to": "tdd",
+      "label": "决策已定",
+      "variant": "emphasis"
+    },
+    {
+      "id": "tdd-retro",
+      "from": "tdd",
+      "to": "retro",
+      "label": "会话结束",
+      "variant": "default"
+    },
+    {
+      "id": "retro-correct",
+      "from": "retro",
+      "to": "correct",
+      "label": "重复错误 ≥ 2 次",
+      "variant": "emphasis"
+    },
+    {
+      "id": "wfa-retro",
+      "from": "wfa",
+      "to": "retro",
+      "label": "写规则时参考",
+      "variant": "dashed"
+    },
+    {
+      "id": "wfa-correct",
+      "from": "wfa",
+      "to": "correct",
+      "variant": "dashed",
+      "role": "branch"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "怎么用",
+      "items": [
+        "自动：grilling / tdd / writing-for-agents 匹配描述即介入",
+        "显式：in-your-own-words / retro / correct 需 /名字 调用"
+      ]
+    }
+  ]
+}
