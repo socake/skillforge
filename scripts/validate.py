@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate cc-skillkit structure. Runs locally and in CI — no third-party deps.
+"""Validate skillforge structure. Runs locally and in CI — no third-party deps.
 
 Checks:
   1. marketplace.json and every plugin.json are valid JSON with required fields.
@@ -131,7 +131,7 @@ def fail() -> int:
 
 
 def ok() -> int:
-    print("✓ cc-skillkit valid: manifests, naming, frontmatter, and versions all check out.")
+    print("✓ skillforge valid: manifests, naming, frontmatter, and versions all check out.")
     return 0
 
 

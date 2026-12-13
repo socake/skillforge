@@ -24,20 +24,32 @@ The marketplace is the only option where `marketplace add USER/repo` reconstruct
 everything on a fresh machine with no local state. That single property is worth
 the extra manifest files.
 
-## Decision 2 — One marketplace, plugins as the grouping unit
+## Decision 2 — One marketplace, four plugins grouped by job
 
 The repo root is the *marketplace*; `plugins/<name>/` are the installable units.
-This lets the library grow into multiple themed plugins (`ops-toolkit`,
-later maybe `data-toolkit`, `writing-toolkit`) that users install independently,
+This lets the library grow into themed plugins that users install independently,
 without splitting into multiple repos. Skills are the leaves; plugins are how you
 ship a coherent set.
 
+The current split is by **the job a skill does**, not by cloud or by tool:
+
+| Plugin | Job | Skills |
+|--------|-----|--------|
+| `sentinel` | triage & incident response | k8s / eks / ack triage, incident-rca, dockerfile-audit |
+| `thrift` | cost & least privilege | aws-cost-scan, ram-iam-audit |
+| `craft` | deliverables | pr-describe, drawio-arch, html-report |
+| `practice` | engineering practice | ops-session, task-kickoff, browser-verify |
+
+A skill that mixes two jobs (e.g. a verification tool that also writes a report)
+is placed by its *primary* action; the taxonomy stays stable rather than growing
+an "misc" plugin. When no plugin fits, that is a signal to revisit the split.
+
 ## Decision 3 — Portability has no absolute paths
 
-`marketplace.json` references plugins by **relative** path (`./plugins/ops-toolkit`),
+`marketplace.json` references plugins by **relative** path (`./plugins/sentinel`),
 and `install.sh` resolves the repo root from its own location. Nothing assumes a
 home directory or a checkout location. The same scripts run from `~/projects`,
-`~/code`, or a CI runner. Remote install (`CC_SKILLKIT_SOURCE=USER/repo`) skips the
+`~/code`, or a CI runner. Remote install (`SKILLFORGE_SOURCE=USER/repo`) skips the
 checkout entirely.
 
 ## Decision 4 — Progressive disclosure inside skills

@@ -3,120 +3,150 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>cc-skillkit — portable Claude Code skills for DevOps &amp; SRE</title>
-<meta name="description" content="A personal, portable kit of Claude Code skills — DevOps, SRE, cloud-governance and engineering-workflow skills as installable plugins. One-command install on any machine." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d10'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='15' font-weight='700' fill='%23e8854e' text-anchor='middle'%3E&lt;/%3E%3C/text%3E%3C/svg%3E" />
+<title>skillforge — portable Claude Code skills for DevOps &amp; SRE</title>
+<meta name="description" content="Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. One-command install on any machine." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a09'/%3E%3Cpath d='M8 11h16l-4 5H12z' fill='%23f26a2e'/%3E%3Cpath d='M13 18h6v4h-6z' fill='%23f26a2e' opacity='.55'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="cc-skillkit — portable Claude Code skills" />
-<meta property="og:description" content="13 DevOps / SRE / cloud / workflow skills for Claude Code, packaged as installable plugins. One-command install on any machine." />
-<meta property="og:url" content="https://socake.github.io/cc-skillkit/" />
-<meta name="twitter:card" content="summary_large_image" />
+<meta property="og:title" content="skillforge — portable Claude Code skills" />
+<meta property="og:description" content="13 DevOps / SRE / cloud / workflow skills for Claude Code, packaged as four installable plugins. One-command install on any machine." />
+<meta property="og:url" content="https://socake.github.io/skillforge/" />
+<meta name="twitter:card" content="summary" />
 <style>
   :root{
-    --bg:#0b0d10; --bg-soft:#101317; --card:#14181e; --line:#232a33; --line-2:#2e3742;
-    --ink:#e7ebf2; --ink-dim:#9aa4b2; --ink-faint:#6b7480;
-    --accent:#e8854e; --accent-2:#57c8bd; --code:#0d1014;
-    --radius:14px; --maxw:1100px; --nav-h:60px;
+    --bg:#0b0a09; --bg-soft:#121110; --card:#171613; --code:#0f0e0d;
+    --line:#26231f; --line-2:#3a352e;
+    --ink:#efeae2; --dim:#a49c91; --faint:#6f6862;
+    --ember:#f26a2e; --ember-2:#ffb27a; --steel:#7fa8c9;
+    --radius:12px; --maxw:1120px; --nav-h:62px;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0; background:var(--bg); color:var(--ink);
     font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.6; -webkit-font-smoothing:antialiased}
+    line-height:1.62; -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility}
   a{color:inherit; text-decoration:none}
   code,pre,kbd{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace}
-  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
-  .muted{color:var(--ink-dim)} [hidden]{display:none !important}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+  .muted{color:var(--dim)} [hidden]{display:none !important}
+  ::selection{background:rgba(242,106,46,.28)}
 
   nav.bar{position:sticky; top:0; z-index:50; height:var(--nav-h); display:flex; align-items:center;
-    backdrop-filter:saturate(160%) blur(12px); background:rgba(11,13,16,.72); border-bottom:1px solid var(--line)}
-  nav.bar .wrap{display:flex; align-items:center; gap:18px; width:100%}
-  .brand{display:flex; align-items:center; gap:9px; font-weight:700; letter-spacing:-.01em}
-  .brand .mk{color:var(--accent); font-family:ui-monospace,monospace}
-  .nav-links{display:flex; gap:22px; margin-left:14px}
-  .nav-links a{color:var(--ink-dim); font-size:14.5px; transition:.15s}
+    backdrop-filter:saturate(150%) blur(14px); background:rgba(11,10,9,.76); border-bottom:1px solid var(--line)}
+  nav.bar .wrap{display:flex; align-items:center; gap:20px; width:100%}
+  .brand{display:flex; align-items:center; gap:10px; font-family:ui-monospace,monospace; font-weight:700;
+    font-size:16px; letter-spacing:-.02em}
+  .brand svg{width:20px; height:20px}
+  .nav-links{display:flex; gap:24px; margin-left:16px}
+  .nav-links a{color:var(--dim); font-size:14px; transition:color .15s}
   .nav-links a:hover{color:var(--ink)}
   .nav-right{margin-left:auto; display:flex; align-items:center; gap:10px}
-  .gh{display:inline-flex; align-items:center; gap:7px; color:var(--ink-dim); font-size:14px; padding:7px 12px; border:1px solid var(--line); border-radius:9px; transition:.15s}
-  .gh:hover{color:var(--ink); border-color:var(--line-2)} .gh svg{width:16px;height:16px;fill:currentColor}
-  .lang{display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden}
-  .lang button{background:transparent; color:var(--ink-faint); border:0; cursor:pointer; font:inherit; font-size:13px; padding:7px 11px; transition:.15s}
-  .lang button[aria-pressed="true"]{background:var(--accent); color:#1a0f08; font-weight:600}
+  .gh{display:inline-flex; align-items:center; gap:7px; color:var(--dim); font-size:13.5px;
+    padding:6px 11px; border:1px solid var(--line); border-radius:8px; transition:.15s}
+  .gh:hover{color:var(--ink); border-color:var(--line-2)} .gh svg{width:15px;height:15px;fill:currentColor}
+  .lang{display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden}
+  .lang button{background:transparent; color:var(--faint); border:0; cursor:pointer; font:inherit;
+    font-size:12.5px; padding:6px 10px; transition:.15s}
+  .lang button[aria-pressed="true"]{background:var(--ember); color:#1a0d05; font-weight:650}
   .lang button:not([aria-pressed="true"]):hover{color:var(--ink)}
 
-  .hero{position:relative; overflow:hidden; padding:84px 0 64px; border-bottom:1px solid var(--line);
-    background:radial-gradient(900px 380px at 78% -8%, rgba(232,133,78,.16), transparent 60%),
-      radial-gradient(700px 320px at 8% 4%, rgba(87,200,189,.10), transparent 55%)}
-  .eyebrow{display:inline-flex; gap:8px; align-items:center; font-size:13px; color:var(--ink-dim);
-    border:1px solid var(--line); background:var(--bg-soft); padding:6px 12px; border-radius:999px; margin-bottom:22px}
-  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 12px var(--accent-2)}
-  h1{font-size:clamp(38px,6vw,64px); line-height:1.03; margin:0 0 18px; letter-spacing:-.03em; font-weight:700}
-  h1 .grad{background:linear-gradient(95deg,var(--accent),#f2b486 60%,var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent}
-  .lead{font-size:clamp(16px,2vw,20px); color:var(--ink-dim); max-width:660px; margin:0 0 22px}
-  .stats{display:flex; gap:22px; flex-wrap:wrap; margin:0 0 28px; color:var(--ink-faint); font-size:14px}
-  .stats b{color:var(--accent); font-size:20px; font-variant-numeric:tabular-nums}
-  .stats .stat{display:flex; align-items:baseline; gap:7px}
+  .hero{position:relative; overflow:hidden; padding:96px 0 72px; border-bottom:1px solid var(--line)}
+  .hero::before{content:""; position:absolute; inset:0; pointer-events:none;
+    background:
+      radial-gradient(820px 340px at 76% -12%, rgba(242,106,46,.18), transparent 62%),
+      radial-gradient(620px 300px at 4% 10%, rgba(127,168,201,.07), transparent 58%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 88px);
+    mask-image:linear-gradient(#000 62%, transparent)}
+  .hero .wrap{position:relative}
+  .eyebrow{display:inline-flex; gap:9px; align-items:center; font-size:12.5px; color:var(--dim);
+    border:1px solid var(--line); background:var(--bg-soft); padding:5px 11px; border-radius:999px; margin-bottom:26px;
+    font-family:ui-monospace,monospace; letter-spacing:.01em}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--ember);box-shadow:0 0 10px var(--ember)}
+  h1{font-size:clamp(40px,6.4vw,74px); line-height:1.02; margin:0 0 20px; letter-spacing:-.038em; font-weight:660}
+  h1 .grad{background:linear-gradient(96deg,var(--ember) 10%,var(--ember-2) 58%,var(--steel));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .lead{font-size:clamp(15.5px,1.6vw,18.5px); color:var(--dim); max-width:640px; margin:0 0 26px}
+  .stats{display:flex; gap:26px; flex-wrap:wrap; margin:0 0 30px; color:var(--faint); font-size:13px}
+  .stats b{color:var(--ink); font-size:19px; font-variant-numeric:tabular-nums; font-weight:660; margin-right:5px}
+  .stats .stat{display:flex; align-items:baseline}
   .cta{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
-  .btn{display:inline-flex; align-items:center; gap:9px; padding:11px 18px; border-radius:10px; font-weight:600; font-size:15px; border:1px solid transparent; transition:.16s; cursor:pointer}
-  .btn-primary{background:var(--accent); color:#1a0f08} .btn-primary:hover{background:#f0966a; transform:translateY(-1px)}
-  .btn-ghost{border-color:var(--line); background:var(--bg-soft); color:var(--ink)} .btn-ghost:hover{border-color:var(--line-2); transform:translateY(-1px)}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 17px; border-radius:9px;
+    font-weight:600; font-size:14.5px; border:1px solid transparent; transition:.16s}
+  .btn-primary{background:var(--ember); color:#1a0d05} .btn-primary:hover{background:#ff7d42; transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line); background:var(--bg-soft); color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--line-2); transform:translateY(-1px)}
 
-  .codeblock{position:relative; background:var(--code); border:1px solid var(--line); border-radius:12px; padding:15px 16px}
-  .codeblock.lg{margin-top:30px; max-width:660px}
-  .codeblock .label{font-size:11.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.08em; margin-bottom:9px; padding-right:64px}
-  .codeblock pre{margin:0; white-space:pre-wrap; font-size:13.5px; color:#dfe6ef; line-height:1.75}
-  .codeblock .c{color:var(--ink-faint)} .codeblock .k{color:var(--accent-2)}
+  .codeblock{position:relative; background:var(--code); border:1px solid var(--line); border-radius:11px; padding:15px 17px}
+  .codeblock.lg{margin-top:34px; max-width:640px}
+  .codeblock .label{font-size:11px; color:var(--faint); text-transform:uppercase; letter-spacing:.1em;
+    margin-bottom:10px; padding-right:70px; font-family:ui-monospace,monospace}
+  .codeblock pre{margin:0; white-space:pre-wrap; font-size:13px; color:#dcd5cb; line-height:1.8}
+  .codeblock .c{color:var(--faint)} .codeblock .k{color:var(--ember-2)}
   .copy-btn{position:absolute; top:10px; right:10px; display:inline-flex; align-items:center; gap:6px;
-    background:var(--bg-soft); color:var(--ink-dim); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:12px; padding:5px 10px; cursor:pointer; transition:.15s}
-  .copy-btn:hover{color:var(--ink); border-color:var(--line-2)} .copy-btn.ok{color:var(--accent-2); border-color:rgba(87,200,189,.4)}
-  .copy-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
+    background:var(--bg-soft); color:var(--dim); border:1px solid var(--line); border-radius:7px;
+    font:inherit; font-size:11.5px; padding:4px 9px; cursor:pointer; transition:.15s}
+  .copy-btn:hover{color:var(--ink); border-color:var(--line-2)}
+  .copy-btn.ok{color:var(--ember-2); border-color:rgba(242,106,46,.4)}
+  .copy-btn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
 
-  section{padding:64px 0; scroll-margin-top:var(--nav-h)}
-  .sec-head{margin-bottom:30px}
-  .sec-head h2{font-size:27px; letter-spacing:-.02em; margin:0 0 8px}
-  .sec-head p{margin:0; color:var(--ink-dim); max-width:680px}
+  section{padding:68px 0; scroll-margin-top:var(--nav-h)}
+  .sec-head{margin-bottom:34px}
+  .sec-head h2{font-size:clamp(22px,2.6vw,27px); letter-spacing:-.025em; margin:0 0 8px; font-weight:650}
+  .sec-head p{margin:0; color:var(--dim); max-width:700px; font-size:15px}
 
-  /* plugin group */
-  .plugin-group{margin-bottom:38px}
-  .pg-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; flex-wrap:wrap; padding-bottom:12px; border-bottom:1px solid var(--line)}
+  .plugin-group{margin-bottom:46px}
+  .pg-head{display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
+    flex-wrap:wrap; padding-bottom:13px; border-bottom:1px solid var(--line)}
   .pg-title{display:flex; align-items:baseline; gap:12px; flex-wrap:wrap}
-  .pg-title code{font-size:17px; font-weight:700; color:var(--accent)}
-  .pg-title .pg-tag{font-size:13.5px; color:var(--ink-dim)}
-  .install-btn{display:inline-flex; align-items:center; gap:7px; background:rgba(232,133,78,.1); color:var(--accent);
-    border:1px solid rgba(232,133,78,.32); border-radius:9px; font:inherit; font-size:13px; font-weight:600; padding:7px 13px; cursor:pointer; transition:.15s; white-space:nowrap}
-  .install-btn:hover{background:rgba(232,133,78,.18)} .install-btn.ok{color:var(--accent-2); border-color:rgba(87,200,189,.4); background:rgba(87,200,189,.1)}
-  .install-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2}
+  .pg-title code{font-size:16.5px; font-weight:700; color:var(--ember)}
+  .pg-title .pg-tag{font-size:13px; color:var(--dim)}
+  .pg-title .pg-n{font-size:11.5px; color:var(--faint); font-family:ui-monospace,monospace}
+  .install-btn{display:inline-flex; align-items:center; gap:7px; background:rgba(242,106,46,.09); color:var(--ember-2);
+    border:1px solid rgba(242,106,46,.3); border-radius:8px; font:inherit; font-size:12.5px; font-weight:600;
+    padding:6px 12px; cursor:pointer; transition:.15s; white-space:nowrap}
+  .install-btn:hover{background:rgba(242,106,46,.16)}
+  .install-btn.ok{color:#8fd6b8; border-color:rgba(143,214,184,.4); background:rgba(143,214,184,.08)}
+  .install-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
 
   .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(330px,1fr)); gap:16px}
-  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; transition:.18s; display:flex; flex-direction:column}
-  .card:hover{border-color:var(--line-2); transform:translateY(-3px); box-shadow:0 14px 40px -20px rgba(0,0,0,.8)}
-  .card .name{display:flex; align-items:center; gap:10px; margin-bottom:11px}
-  .card .name code{font-size:15.5px; font-weight:600; color:var(--accent)}
-  .card .desc{margin:0 0 14px; color:var(--ink-dim); font-size:14px; flex:0 0 auto}
-  .triggers{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:14px}
-  .chip{font-size:11px; color:var(--accent-2); background:rgba(87,200,189,.08); border:1px solid rgba(87,200,189,.2); padding:3px 8px; border-radius:6px}
-  .example{position:relative; background:var(--code); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:14px; margin-top:auto}
-  .example .lbl{font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.06em; margin-bottom:4px}
-  .example .q{color:#cdd5df; font-size:13px; font-style:italic; padding-right:54px; display:block}
-  .example .copy-btn{top:8px}
-  .card-links{display:flex; gap:14px; font-size:13px}
-  .card-links a{color:var(--accent)} .card-links a:hover{text-decoration:underline}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px;
+    transition:.18s; display:flex; flex-direction:column; position:relative; overflow:hidden}
+  .card::after{content:""; position:absolute; inset:0 auto auto 0; width:100%; height:1px;
+    background:linear-gradient(90deg,transparent,rgba(242,106,46,.35),transparent); opacity:0; transition:.18s}
+  .card:hover{border-color:var(--line-2); transform:translateY(-2px); box-shadow:0 18px 44px -26px rgba(0,0,0,.9)}
+  .card:hover::after{opacity:1}
+  .card .name{display:flex; align-items:center; gap:10px; margin-bottom:10px}
+  .card .name code{font-size:15px; font-weight:650; color:var(--ink)}
+  .card .desc{margin:0 0 14px; color:var(--dim); font-size:13.5px; flex:0 0 auto}
+  .triggers{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:14px}
+  .chip{font-size:10.5px; color:var(--steel); background:rgba(127,168,201,.08);
+    border:1px solid rgba(127,168,201,.18); padding:2px 7px; border-radius:5px; font-family:ui-monospace,monospace}
+  .example{position:relative; background:var(--code); border:1px solid var(--line); border-radius:9px;
+    padding:9px 11px; margin-bottom:13px; margin-top:auto}
+  .example .lbl{font-size:10px; color:var(--faint); text-transform:uppercase; letter-spacing:.07em; margin-bottom:4px}
+  .example .q{color:#cfc8be; font-size:12.5px; font-style:italic; padding-right:50px; display:block}
+  .example .copy-btn{top:6px; right:6px}
+  .card-links{display:flex; gap:14px; font-size:12.5px}
+  .card-links a{color:var(--ember)} .card-links a:hover{text-decoration:underline}
 
-  .why{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
-  .why .item{border-left:2px solid var(--accent); padding:4px 0 4px 16px}
-  .why .item h3{margin:0 0 6px; font-size:16px} .why .item p{margin:0; color:var(--ink-dim); font-size:14px}
+  .why{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px}
+  .why .item{border-left:2px solid var(--ember); padding:2px 0 2px 16px}
+  .why .item h3{margin:0 0 6px; font-size:15px; font-weight:640} .why .item p{margin:0; color:var(--dim); font-size:13.5px}
 
   .principles{background:var(--bg-soft); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
-  .plist{display:grid; gap:14px; counter-reset:p; padding:0; margin:0}
-  .plist li{list-style:none; display:flex; gap:14px; align-items:flex-start; padding:16px 18px; background:var(--card); border:1px solid var(--line); border-radius:12px}
-  .plist li::before{counter-increment:p; content:counter(p,decimal-leading-zero); font-variant-numeric:tabular-nums; color:var(--accent); font-weight:700; font-size:14px; border:1px solid var(--line); border-radius:8px; padding:4px 8px; background:var(--code)}
-  .plist b{color:var(--ink)} .plist span{color:var(--ink-dim); font-size:14.5px}
+  .plist{display:grid; gap:12px; counter-reset:p; padding:0; margin:0}
+  .plist li{list-style:none; display:flex; gap:15px; align-items:flex-start; padding:15px 17px;
+    background:var(--card); border:1px solid var(--line); border-radius:10px}
+  .plist li::before{counter-increment:p; content:counter(p,decimal-leading-zero); font-variant-numeric:tabular-nums;
+    color:var(--ember); font-weight:700; font-size:12.5px; border:1px solid var(--line); border-radius:6px;
+    padding:3px 7px; background:var(--code); font-family:ui-monospace,monospace; flex:0 0 auto}
+  .plist b{color:var(--ink)} .plist span{color:var(--dim); font-size:14px}
 
-  footer{padding:46px 0; border-top:1px solid var(--line); color:var(--ink-faint); font-size:14px}
+  footer{padding:44px 0; border-top:1px solid var(--line); color:var(--faint); font-size:13.5px}
   .foot-row{display:flex; flex-wrap:wrap; gap:16px; justify-content:space-between; align-items:center}
-  footer a{color:var(--ink-dim)} footer a:hover{color:var(--ink)}
+  footer a{color:var(--dim)} footer a:hover{color:var(--ink)}
+  .foot-brand{font-family:ui-monospace,monospace; color:var(--dim)}
 
-  @media (max-width:680px){ .nav-links{display:none} }
+  @media (max-width:760px){ .nav-links{display:none} .hero{padding:68px 0 56px} }
   @media (prefers-reduced-motion:reduce){ *{transition:none !important; scroll-behavior:auto !important} .card:hover{transform:none} }
 </style>
 </head>
@@ -124,7 +154,10 @@
 
 <nav class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="mk">&lt;/&gt;</span> cc-skillkit</a>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#171613"/><path d="M8 11h16l-4 5H12z" fill="#f26a2e"/><path d="M13 18h6v4h-6z" fill="#f26a2e" opacity=".55"/></svg>
+      skillforge
+    </a>
     <div class="nav-links">
       <a href="#skills" data-i18n="nav.skills">Skills</a>
       <a href="#why" data-i18n="nav.why">Why</a>
@@ -135,7 +168,7 @@
         <button id="lang-en" aria-pressed="true" onclick="setLang('en')">EN</button>
         <button id="lang-zh" aria-pressed="false" onclick="setLang('zh')">中文</button>
       </div>
-      <a class="gh" href="https://github.com/socake/cc-skillkit" target="_blank" rel="noopener">
+      <a class="gh" href="https://github.com/socake/skillforge" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3-1.8 3.7-3.6 3.9.3.3.5.7.5 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg>GitHub
       </a>
     </div>
@@ -145,26 +178,26 @@
 <header class="hero" id="top">
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Claude Code · plugin marketplace</span></span>
-    <h1><span data-i18n="hero.title1">Portable skills for</span><br><span class="grad" data-i18n="hero.title2">DevOps &amp; SRE work</span></h1>
-    <p class="lead" data-i18n="hero.lead">A personal kit of Claude Code skills — packaged as installable plugins. Versioned, CI-validated, and portable to any machine in one command.</p>
+    <h1><span data-i18n="hero.title1">Forge once.</span><br><span class="grad" data-i18n="hero.title2">Run anywhere.</span></h1>
+    <p class="lead" data-i18n="hero.lead">Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. Versioned, CI-validated, one command on any machine.</p>
     <div class="stats">
       <span class="stat"><b>13</b> <span data-i18n="stat.skills">skills</span></span>
-      <span class="stat"><b>3</b> <span data-i18n="stat.plugins">plugins</span></span>
+      <span class="stat"><b>4</b> <span data-i18n="stat.plugins">plugins</span></span>
       <span class="stat"><b>1</b> <span data-i18n="stat.cmd">command to install</span></span>
     </div>
     <div class="cta">
-      <a class="btn btn-primary" href="https://github.com/socake/cc-skillkit" target="_blank" rel="noopener" data-i18n="hero.btnGithub">View on GitHub →</a>
+      <a class="btn btn-primary" href="https://github.com/socake/skillforge" target="_blank" rel="noopener" data-i18n="hero.btnGithub">View on GitHub →</a>
       <a class="btn btn-ghost" href="#skills" data-i18n="hero.btnSkills">Browse skills</a>
     </div>
     <div class="codeblock lg">
-      <button class="copy-btn" data-copy="claude plugin marketplace add socake/cc-skillkit&#10;claude plugin install ops-toolkit@cc-skillkit" aria-label="Copy">
+      <button class="copy-btn" data-copy="claude plugin marketplace add socake/skillforge&#10;claude plugin install sentinel@skillforge" aria-label="Copy">
         <svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="copy">Copy</span>
       </button>
-      <div class="label" data-i18n="install.label">Add the marketplace once, then install any toolkit</div>
+      <div class="label" data-i18n="install.label">Add the marketplace once, then install any plugin</div>
 <pre><span class="c"># <span data-i18n="install.c1">add the marketplace once</span></span>
-<span class="k">claude</span> plugin marketplace add socake/cc-skillkit
-<span class="c"># <span data-i18n="install.c2">then install any toolkit (see below)</span></span>
-<span class="k">claude</span> plugin install ops-toolkit@cc-skillkit</pre>
+<span class="k">claude</span> plugin marketplace add socake/skillforge
+<span class="c"># <span data-i18n="install.c2">then install whichever plugin you need</span></span>
+<span class="k">claude</span> plugin install sentinel@skillforge</pre>
     </div>
   </div>
 </header>
@@ -173,7 +206,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="skills.head">Skills</h2>
-      <p data-i18n="skills.sub">13 skills across 3 plugins — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a toolkit, or copy a skill's trigger to try it.</p>
+      <p data-i18n="skills.sub">Four plugins, thirteen skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.</p>
     </div>
     <div id="skills-root"></div>
   </div>
@@ -184,7 +217,7 @@
     <div class="sec-head"><h2 data-i18n="why.head">Why a marketplace, not loose skills</h2></div>
     <div class="why">
       <div class="item"><h3 data-i18n="why.1h">Portable</h3><p data-i18n="why.1p">One command rebuilds everything on a fresh box. No absolute paths.</p></div>
-      <div class="item"><h3 data-i18n="why.2h">Versioned &amp; validated</h3><p data-i18n="why.2p">Semver per plugin; CI checks every skill's frontmatter, naming, and manifest on each push.</p></div>
+      <div class="item"><h3 data-i18n="why.2h">Versioned &amp; validated</h3><p data-i18n="why.2p">Semver per plugin; CI checks every skill's frontmatter, naming and manifest on each push.</p></div>
       <div class="item"><h3 data-i18n="why.3h">One-command lifecycle</h3><p data-i18n="why.3p">Install · update · uninstall · enable · disable through the official claude plugin CLI.</p></div>
     </div>
   </div>
@@ -192,7 +225,7 @@
 
 <section id="principles" class="principles">
   <div class="wrap">
-    <div class="sec-head"><h2 data-i18n="pr.head">Design principles</h2><p data-i18n="pr.sub">The reasoning behind the kit — visible in every skill.</p></div>
+    <div class="sec-head"><h2 data-i18n="pr.head">Design principles</h2><p data-i18n="pr.sub">What every skill is built to do, and to refuse.</p></div>
     <ul class="plist">
       <li><span data-i18n="pr.1"><b>Evidence before assertion.</b> Every conclusion carries a pointer — a log line, a metric, a timestamp. No bare guesses.</span></li>
       <li><span data-i18n="pr.2"><b>Read-only first.</b> Skills that touch infrastructure diagnose without mutating state; they propose the fix, a human applies it.</span></li>
@@ -205,65 +238,67 @@
 
 <footer>
   <div class="wrap foot-row">
-    <span>MIT © Wenzhuo Huang · <span class="muted">cc-skillkit</span></span>
+    <span>MIT © Wenzhuo Huang · <span class="foot-brand">skillforge</span></span>
     <span>
-      <a href="https://github.com/socake/cc-skillkit" target="_blank" rel="noopener">GitHub</a> ·
-      <a href="https://github.com/socake/cc-skillkit/blob/main/docs/design.md" target="_blank" rel="noopener" data-i18n="foot.design">Design notes</a> ·
-      <a href="https://github.com/socake/cc-skillkit/actions" target="_blank" rel="noopener">CI</a>
+      <a href="https://github.com/socake/skillforge" target="_blank" rel="noopener">GitHub</a> ·
+      <a href="https://github.com/socake/skillforge/blob/main/docs/design.md" target="_blank" rel="noopener" data-i18n="foot.design">Design notes</a> ·
+      <a href="https://github.com/socake/skillforge/actions" target="_blank" rel="noopener">CI</a>
     </span>
   </div>
 </footer>
 
 <script>
-const REPO = "https://github.com/socake/cc-skillkit/blob/main/plugins";
+const REPO = "https://github.com/socake/skillforge/blob/main/plugins";
 const COPY_SVG = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
 
 const PLUGINS = [
-  { id:"ops-toolkit",      tag_en:"Triage & review",     tag_zh:"排障与审查" },
-  { id:"cloud-toolkit",    tag_en:"Cloud governance",    tag_zh:"云治理" },
-  { id:"workflow-toolkit", tag_en:"Workflow & output",   tag_zh:"工作流与产出" },
+  { id:"sentinel", tag_en:"Triage & incident response", tag_zh:"排障与应急" },
+  { id:"thrift",   tag_en:"Cost & least privilege",      tag_zh:"成本与最小权限" },
+  { id:"craft",    tag_en:"Deliverables",                tag_zh:"交付物" },
+  { id:"practice", tag_en:"Engineering practice",        tag_zh:"工程实践" }
 ];
 
 const SKILLS = [
-  { p:"ops-toolkit", n:"k8s-triage", chips:["CrashLoop","Pending","OOMKilled","5xx"],
+  { p:"sentinel", n:"k8s-triage", chips:["CrashLoop","Pending","OOMKilled","5xx"],
     en:{d:"Read-only, evidence-first triage of an unhealthy Kubernetes workload — fixed order, a named root cause, not a log dump.", ex:"My pod is in CrashLoopBackOff, help me triage it"},
     zh:{d:"对异常 Kubernetes 工作负载只读、证据优先地排障 —— 固定顺序,给有据的根因而非一堆日志。", ex:"我的 pod 一直 CrashLoopBackOff,帮我排查"} },
-  { p:"ops-toolkit", n:"incident-rca", chips:["timeline","hypotheses","5 whys","postmortem"],
-    en:{d:"Methodical root-cause analysis: timeline, change correlation, parallel hypotheses under evidence discipline, then a root-cause card or postmortem.", ex:"Do a root cause analysis of last night's outage"},
-    zh:{d:"系统化根因分析:重建时间线、关联变更、证据纪律下并行验证假设,产出根因卡或无指责复盘。", ex:"对昨晚的故障做一次根因分析"} },
-  { p:"ops-toolkit", n:"eks-triage", chips:["nodegroup","VPC CNI","IRSA","Karpenter"],
+  { p:"sentinel", n:"eks-triage", chips:["nodegroup","VPC CNI","IRSA","Karpenter"],
     en:{d:"EKS-specific triage: nodegroup won't join, aws-node/VPC CNI CrashLoop, IRSA/IAM gaps, Karpenter not scaling, subnet IP exhaustion.", ex:"My EKS nodes are stuck NotReady after scaling"},
     zh:{d:"EKS 特有排障:节点组不上线、aws-node/VPC CNI 崩、IRSA/IAM 不足、Karpenter 不扩容、子网 IP 耗尽。", ex:"EKS 扩容后节点卡在 NotReady"} },
-  { p:"ops-toolkit", n:"ack-triage", chips:["ECI","Terway","CCM/SLB","image-pull"],
+  { p:"sentinel", n:"ack-triage", chips:["ECI","Terway","CCM/SLB","image-pull"],
     en:{d:"Aliyun ACK-specific triage: ECI image-pull timeouts (needs in-region mirror), node pools, Terway CNI, CCM/SLB with no backends.", ex:"ACK serverless pod is stuck pulling its image"},
     zh:{d:"阿里云 ACK 特有排障:ECI 拉镜像超时(需就近 mirror)、节点池、Terway CNI、CCM/SLB 无后端。", ex:"ACK serverless pod 卡在拉镜像"} },
-  { p:"ops-toolkit", n:"dockerfile-audit", chips:["non-root","pin digest","multi-stage","no secrets"],
+  { p:"sentinel", n:"incident-rca", chips:["timeline","hypotheses","5 whys","postmortem"],
+    en:{d:"Methodical root-cause analysis: timeline, change correlation, parallel hypotheses under evidence discipline, then a root-cause card or postmortem.", ex:"Do a root cause analysis of last night's outage"},
+    zh:{d:"系统化根因分析:重建时间线、关联变更、证据纪律下并行验证假设,产出根因卡或无指责复盘。", ex:"对昨晚的故障做一次根因分析"} },
+  { p:"sentinel", n:"dockerfile-audit", chips:["non-root","pin digest","multi-stage","no secrets"],
     en:{d:"Audit a Dockerfile across security, size, reproducibility and maintainability — severity-ranked issues with fixes.", ex:"Review my Dockerfile for security and image size"},
     zh:{d:"从安全/体积/可复现/可维护四轴审查 Dockerfile —— 按严重度给问题清单和修法。", ex:"审查我的 Dockerfile 的安全和镜像体积"} },
 
-  { p:"cloud-toolkit", n:"aws-cost-scan", chips:["idle NLB","orphan EBS","EIP","RI gap"],
+  { p:"thrift", n:"aws-cost-scan", chips:["idle NLB","orphan EBS","EIP","RI gap"],
     en:{d:"Read-only sweep for AWS waste — idle load balancers, unattached EIPs, orphan snapshots, over-provisioned pools — ranked by monthly savings.", ex:"Find cost savings in my AWS account"},
     zh:{d:"只读扫 AWS 浪费 —— 闲置负载均衡、未关联 EIP、孤儿快照、超配节点池 —— 按月省钱额排序。", ex:"找出我 AWS 账号里能省的钱"} },
-  { p:"cloud-toolkit", n:"ram-iam-audit", chips:["wildcard","FullAccess","stale keys","PassRole"],
+  { p:"thrift", n:"ram-iam-audit", chips:["wildcard","FullAccess","stale keys","PassRole"],
     en:{d:"Least-privilege audit for AWS IAM + Aliyun RAM — wildcard actions, FullAccess sprawl, stale keys, privilege-escalation combos.", ex:"Audit my IAM policies for over-broad permissions"},
     zh:{d:"AWS IAM + 阿里云 RAM 最小权限审查 —— 通配 action、FullAccess 滥用、过期密钥、提权组合。", ex:"审查我的 IAM 策略有没有过宽权限"} },
 
-  { p:"workflow-toolkit", n:"pr-describe", chips:["what/why/how","risk","rollback"],
+  { p:"craft", n:"pr-describe", chips:["what/why/how","risk","rollback"],
     en:{d:"Turn a diff into a clear, reviewer-friendly PR description — what/why/how, risks, testing, rollback, reviewer notes.", ex:"Write a PR description for my current branch"},
     zh:{d:"把 diff 变成清晰、reviewer 友好的 PR 描述 —— what/why/how、风险、测试、回滚、关注点。", ex:"给我当前分支写一份 PR 描述"} },
-  { p:"workflow-toolkit", n:"ops-session", chips:["plan","evidence-card","autonomy tiers","lessons"],
-    en:{d:"A structured operational-session protocol — Plan→RootCause→Action→Verify→Learn, weak root causes hard-block writes, conclusions cite evidence.", ex:"Start a structured ops session for this production change"},
-    zh:{d:"结构化运维会话协议 —— Plan→RootCause→Action→Verify→Learn,弱根因硬阻断写操作、结论必带证据。", ex:"为这次生产变更开一个结构化运维会话"} },
-  { p:"workflow-toolkit", n:"task-kickoff", chips:["plan-first","HITL","stop-loss","multi-session"],
-    en:{d:"An opening protocol for complex, long tasks — plan/implement split, externalized state, HITL gates, stop-loss after two failures, multi-round verification.", ex:"Help me kick off this multi-step refactor properly"},
-    zh:{d:"复杂长任务开场协议 —— plan/implement 分离、状态外化、人在环节点、两次失败止损、多轮验证。", ex:"帮我正式启动这个多步骤重构"} },
-  { p:"workflow-toolkit", n:"html-report", chips:["single-file","light theme","details","filter"],
-    en:{d:"Render a long markdown report into a polished, self-contained HTML onepager — cards, tables, collapsible sections, filter chips.", ex:"Turn this markdown report into a shareable HTML page"},
-    zh:{d:"把长 markdown 报告渲染成精致的单文件 HTML —— 卡片、表格、可折叠区、筛选 chip。", ex:"把这份 markdown 报告做成可分享的 HTML 页"} },
-  { p:"workflow-toolkit", n:"drawio-arch", chips:["architecture","flow","topology","PNG/SVG"],
+  { p:"craft", n:"drawio-arch", chips:["architecture","flow","topology","PNG/SVG"],
     en:{d:"End-to-end draw.io diagrams — architecture, flows, topology — rendered to PNG/SVG via the CLI, with a semantic style system.", ex:"Draw an architecture diagram of this system"},
     zh:{d:"端到端用 draw.io 出图 —— 架构/流程/拓扑 —— CLI 渲染 PNG/SVG,带语义化样式体系。", ex:"给这个系统画一张架构图"} },
-  { p:"workflow-toolkit", n:"browser-verify", chips:["CDP","Playwright","console/network","trace"],
+  { p:"craft", n:"html-report", chips:["single-file","light theme","details","filter"],
+    en:{d:"Render a long markdown report into a polished, self-contained HTML onepager — cards, tables, collapsible sections, filter chips.", ex:"Turn this markdown report into a shareable HTML page"},
+    zh:{d:"把长 markdown 报告渲染成精致的单文件 HTML —— 卡片、表格、可折叠区、筛选 chip。", ex:"把这份 markdown 报告做成可分享的 HTML 页"} },
+
+  { p:"practice", n:"ops-session", chips:["plan","evidence-card","autonomy tiers","lessons"],
+    en:{d:"A structured operational-session protocol — Plan→RootCause→Action→Verify→Learn, weak root causes hard-block writes, conclusions cite evidence.", ex:"Start a structured ops session for this production change"},
+    zh:{d:"结构化运维会话协议 —— Plan→RootCause→Action→Verify→Learn,弱根因硬阻断写操作、结论必带证据。", ex:"为这次生产变更开一个结构化运维会话"} },
+  { p:"practice", n:"task-kickoff", chips:["plan-first","HITL","stop-loss","multi-session"],
+    en:{d:"An opening protocol for complex, long tasks — plan/implement split, externalized state, HITL gates, stop-loss after two failures, multi-round verification.", ex:"Help me kick off this multi-step refactor properly"},
+    zh:{d:"复杂长任务开场协议 —— plan/implement 分离、状态外化、人在环节点、两次失败止损、多轮验证。", ex:"帮我正式启动这个多步骤重构"} },
+  { p:"practice", n:"browser-verify", chips:["CDP","Playwright","console/network","trace"],
     en:{d:"Containerized real-browser e2e verification over CDP — drive a click path, capture console/network, correlate with backend logs, return pass/fail.", ex:"Verify the login flow end-to-end in a real browser"},
     zh:{d:"容器化真实浏览器 e2e 验证(CDP) —— 走点击流程、抓 console/network、关联后端日志,给过/挂结论。", ex:"用真实浏览器端到端验证登录流程"} },
 ];
@@ -272,18 +307,18 @@ const I18N = {
   en: {
     "nav.skills":"Skills","nav.why":"Why","nav.principles":"Principles",
     "hero.eyebrow":"Claude Code · plugin marketplace",
-    "hero.title1":"Portable skills for","hero.title2":"DevOps & SRE work",
-    "hero.lead":"A personal kit of Claude Code skills — packaged as installable plugins. Versioned, CI-validated, and portable to any machine in one command. No symlinks tied to one laptop.",
+    "hero.title1":"Forge once.","hero.title2":"Run anywhere.",
+    "hero.lead":"Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. Versioned, CI-validated, one command on any machine.",
     "stat.skills":"skills","stat.plugins":"plugins","stat.cmd":"command to install",
     "hero.btnGithub":"View on GitHub →","hero.btnSkills":"Browse skills",
-    "install.label":"Add the marketplace once, then install any toolkit","install.c1":"add the marketplace once","install.c2":"then install any toolkit (see below)",
+    "install.label":"Add the marketplace once, then install any plugin","install.c1":"add the marketplace once","install.c2":"then install whichever plugin you need",
     "copy":"Copy","install":"Install","cardex":"Say this in Claude Code","carddoc":"SKILL.md ↗",
-    "skills.head":"Skills","skills.sub":"13 skills across 3 plugins — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a toolkit, or copy a skill's trigger to try it.",
+    "skills.head":"Skills","skills.sub":"Four plugins, thirteen skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.",
     "why.head":"Why a marketplace, not loose skills",
     "why.1h":"Portable","why.1p":"One command rebuilds everything on a fresh box. No absolute paths.",
-    "why.2h":"Versioned & validated","why.2p":"Semver per plugin; CI checks every skill's frontmatter, naming, and manifest on each push.",
+    "why.2h":"Versioned & validated","why.2p":"Semver per plugin; CI checks every skill's frontmatter, naming and manifest on each push.",
     "why.3h":"One-command lifecycle","why.3p":"Install · update · uninstall · enable · disable through the official claude plugin CLI.",
-    "pr.head":"Design principles","pr.sub":"The reasoning behind the kit — visible in every skill.",
+    "pr.head":"Design principles","pr.sub":"What every skill is built to do, and to refuse.",
     "pr.1":"<b>Evidence before assertion.</b> Every conclusion carries a pointer — a log line, a metric, a timestamp. No bare guesses.",
     "pr.2":"<b>Read-only first.</b> Skills that touch infrastructure diagnose without mutating state; they propose the fix, a human applies it.",
     "pr.3":"<b>Progressive disclosure.</b> SKILL.md stays lean; heavy playbooks live one level down and load only when relevant.",
@@ -294,18 +329,18 @@ const I18N = {
   zh: {
     "nav.skills":"技能","nav.why":"为何","nav.principles":"理念",
     "hero.eyebrow":"Claude Code · 插件市场",
-    "hero.title1":"可移植的技能,服务于","hero.title2":"DevOps 与 SRE 工作",
-    "hero.lead":"一套个人的 Claude Code 技能合集 —— 以可安装插件形式分发。带版本、经 CI 校验,一条命令即可装到任何机器,不再是绑死在某台笔记本上的软链。",
+    "hero.title1":"锻造一次。","hero.title2":"随处可用。",
+    "hero.lead":"十三个 Claude Code 技能：排障、云成本、工程纪律与交付物 —— 打包成四个可安装插件。带版本、经 CI 校验,一条命令装到任何机器。",
     "stat.skills":"个技能","stat.plugins":"个插件","stat.cmd":"条命令安装",
     "hero.btnGithub":"在 GitHub 查看 →","hero.btnSkills":"浏览技能",
-    "install.label":"先注册市场一次,再按需安装任意 toolkit","install.c1":"注册市场(只需一次)","install.c2":"再安装任意 toolkit(见下方)",
+    "install.label":"先注册市场一次,再按需安装任意插件","install.c1":"注册市场(只需一次)","install.c2":"再安装你需要的插件",
     "copy":"复制","install":"安装","cardex":"在 Claude Code 里这样说","carddoc":"SKILL.md ↗",
-    "skills.head":"技能","skills.sub":"3 个插件、13 个技能 —— 每个都脱敏、不含密钥,把真实运维经验提炼成通用可复用的流程。装一个 toolkit,或复制某个技能的触发语去试。",
+    "skills.head":"技能","skills.sub":"四个插件、十三个技能 —— 每个都厂商中立、不含密钥,把真实运维经验提炼成通用可复用的流程。装一个插件,或复制触发语到 Claude Code 里试。",
     "why.head":"为什么用市场,而不是散装技能",
     "why.1h":"可移植","why.1p":"一条命令在新机器上重建一切,不含任何绝对路径。",
     "why.2h":"带版本 · 经校验","why.2p":"每个插件语义化版本;CI 在每次 push 校验每个技能的 frontmatter、命名和 manifest。",
     "why.3h":"一条命令的生命周期","why.3p":"安装 · 更新 · 卸载 · 启用 · 禁用,全走官方 claude plugin CLI。",
-    "pr.head":"设计理念","pr.sub":"这套合集背后的思考 —— 在每个技能里都能看到。",
+    "pr.head":"设计理念","pr.sub":"每个技能被要求做什么,以及拒绝做什么。",
     "pr.1":"<b>先有证据,再下结论。</b> 每个结论都带一个指针 —— 一行日志、一个指标、一个时间戳。不做空口断言。",
     "pr.2":"<b>只读优先。</b> 触及基础设施的技能只诊断、不改状态;它给出修复建议,由人来执行。",
     "pr.3":"<b>渐进式展开。</b> SKILL.md 保持精简;厚重的排查手册放在下一层,只在相关时才加载。",
@@ -320,9 +355,9 @@ function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").r
 function renderSkills(lang){
   const t = I18N[lang];
   const root = document.getElementById("skills-root");
-  root.innerHTML = PLUGINS.map(pl=>{
+  root.innerHTML = PLUGINS.map((pl, i)=>{
     const tag = lang==="zh" ? pl.tag_zh : pl.tag_en;
-    const installCmd = `claude plugin marketplace add socake/cc-skillkit\nclaude plugin install ${pl.id}@cc-skillkit`;
+    const installCmd = `claude plugin marketplace add socake/skillforge\nclaude plugin install ${pl.id}@skillforge`;
     const cards = SKILLS.filter(s=>s.p===pl.id).map(s=>{
       const L = s[lang];
       const chips = s.chips.map(c=>`<span class="chip">${esc(c)}</span>`).join("");
@@ -341,7 +376,11 @@ function renderSkills(lang){
     }).join("");
     return `<div class="plugin-group">
       <div class="pg-head">
-        <div class="pg-title"><code>${esc(pl.id)}</code> <span class="pg-tag">${esc(tag)}</span></div>
+        <div class="pg-title">
+          <code>${esc(pl.id)}</code>
+          <span class="pg-tag">${esc(tag)}</span>
+          <span class="pg-n">${String(i+1).padStart(2,"0")}/0${PLUGINS.length}</span>
+        </div>
         <button class="install-btn" data-copy="${esc(installCmd)}" aria-label="Copy install command">${COPY_SVG}<span>${esc(t.install)}</span></button>
       </div>
       <div class="grid">${cards}</div>
@@ -357,7 +396,7 @@ function setLang(lang){
   document.getElementById("lang-en").setAttribute("aria-pressed", String(lang==="en"));
   document.getElementById("lang-zh").setAttribute("aria-pressed", String(lang==="zh"));
   renderSkills(lang);
-  try{ localStorage.setItem("cc-skillkit-lang", lang); }catch(e){}
+  try{ localStorage.setItem("skillforge-lang", lang); }catch(e){}
 }
 
 // one delegated handler for every copy / install button
@@ -376,7 +415,7 @@ document.addEventListener("click", async (e)=>{
 });
 
 (function(){
-  let saved; try{ saved=localStorage.getItem("cc-skillkit-lang"); }catch(e){}
+  let saved; try{ saved=localStorage.getItem("skillforge-lang"); }catch(e){}
   const lang = saved || ((navigator.language||"").toLowerCase().startsWith("zh") ? "zh" : "en");
   setLang(lang);
 })();

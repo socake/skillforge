@@ -1,4 +1,4 @@
-# CLAUDE.md — cc-skillkit development guide
+# CLAUDE.md — skillforge development guide
 
 Project-level guidance for working **inside this repository**. This is a kit of
 Claude Code skills packaged as an installable plugin marketplace. When you (the
@@ -11,7 +11,7 @@ assistant) are helping develop skills here, follow these rules.
 - Each plugin (`plugins/<name>/`) has `.claude-plugin/plugin.json` and a `skills/`
   directory. Each skill is a folder with a `SKILL.md`.
 - Designed to be **portable**: install on any machine via the official CLI, with no
-  clone required (`CC_SKILLKIT_SOURCE=USER/cc-skillkit ./scripts/install.sh`).
+  clone required (`SKILLFORGE_SOURCE=USER/skillforge ./scripts/install.sh`).
 
 ## Hard rules — non-negotiable
 
@@ -43,10 +43,24 @@ assistant) are helping develop skills here, follow these rules.
 - **Voice:** imperative, specific, evidence-first. Prefer "run X, read line Y" over
   vague advice. Conclusions over dumps.
 
+## Plugin layout
+
+Four plugins, grouped by the job they do:
+
+| Plugin | Skills | Scope |
+|--------|--------|-------|
+| `sentinel` | k8s-triage, eks-triage, ack-triage, incident-rca, dockerfile-audit | Triage & incident response |
+| `thrift` | aws-cost-scan, ram-iam-audit | Cost & least privilege |
+| `craft` | html-report, drawio-arch, pr-describe | Deliverables |
+| `practice` | ops-session, task-kickoff, browser-verify | Engineering practice |
+
+A new skill goes in the plugin whose scope fits; if none fits, that is a signal
+the plugin taxonomy needs revisiting, not that a fifth plugin should be invented ad hoc.
+
 ## Adding a skill
 
 ```bash
-./scripts/new-skill.sh <skill-name> [plugin-name]   # default plugin: ops-toolkit
+./scripts/new-skill.sh <skill-name> [plugin-name]   # default plugin: sentinel
 ```
 
 This scaffolds a compliant `SKILL.md`. Edit it, then:
@@ -71,13 +85,13 @@ claude plugin list          # verify
   `plugin.json` together; CI checks they agree.
 - Tag releases with `claude plugin tag` (creates `<name>--v<version>` and validates
   the manifests agree).
-- Commit messages: imperative mood, scoped (`ops-toolkit: add helm-values-review`).
+- Commit messages: imperative mood, scoped (`sentinel: add helm-values-review`).
 
 ## Layout
 
 ```
 .claude-plugin/marketplace.json   marketplace entry (lists plugins)
-plugins/<plugin>/
+plugins/<plugin>/                 sentinel · thrift · craft · practice
   .claude-plugin/plugin.json      plugin manifest
   skills/<skill>/SKILL.md         a skill (+ optional references/, scripts/)
 scripts/                          install / uninstall / new-skill

@@ -1,40 +1,49 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "cc-skillkit",
+  "name": "skillforge",
   "owner": {
     "name": "Wenzhuo Huang",
     "url": "https://github.com/socake"
   },
   "metadata": {
-    "description": "A personal, portable kit of Claude Code skills — DevOps, SRE, cloud-governance and engineering-workflow skills packaged as installable plugins. Clone-free install on any machine.",
-    "version": "0.3.0"
+    "description": "Skillforge — a portable forge of Claude Code skills: triage, cloud governance, engineering practice and deliverables, packaged as installable plugins. Clone-free install on any machine.",
+    "version": "1.0.0"
   },
   "plugins": [
     {
-      "name": "ops-toolkit",
-      "source": "./plugins/ops-toolkit",
-      "description": "Read-only, evidence-first triage & review: Kubernetes / EKS / ACK troubleshooting, incident root-cause analysis, and Dockerfile audit. Vendor-neutral, secret-free.",
-      "version": "0.3.0",
+      "name": "sentinel",
+      "source": "./plugins/sentinel",
+      "description": "Read-only, evidence-first triage for Kubernetes, EKS and ACK, methodical incident RCA, and Dockerfile audit.",
+      "version": "1.0.0",
       "author": { "name": "Wenzhuo Huang" },
       "keywords": ["devops", "sre", "kubernetes", "eks", "ack", "troubleshooting", "incident-response"],
       "category": "workflow"
     },
     {
-      "name": "cloud-toolkit",
-      "source": "./plugins/cloud-toolkit",
-      "description": "Cloud governance: AWS/Aliyun cost review and least-privilege IAM/RAM auditing. Read-only, finds waste and over-broad permissions, outputs actionable fixes.",
-      "version": "0.1.0",
+      "name": "thrift",
+      "source": "./plugins/thrift",
+      "description": "Cloud cost review and least-privilege IAM/RAM auditing. Read-only; finds waste and over-broad permissions with concrete fixes.",
+      "version": "1.0.0",
       "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["aws", "aliyun", "finops", "cost-optimization", "iam", "ram", "cloud-governance"],
+      "keywords": ["finops", "cost-optimization", "iam", "ram", "cloud-governance"],
       "category": "workflow"
     },
     {
-      "name": "workflow-toolkit",
-      "source": "./plugins/workflow-toolkit",
-      "description": "Engineering workflow & output: structured ops sessions, long-task protocol, PR descriptions, architecture diagrams, shareable HTML reports, and browser e2e verification.",
-      "version": "0.1.0",
+      "name": "craft",
+      "source": "./plugins/craft",
+      "description": "Deliverables: reviewer-ready PR descriptions, draw.io architecture diagrams, and self-contained HTML reports.",
+      "version": "1.0.0",
       "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["workflow", "productivity", "methodology", "documentation", "diagrams", "e2e"],
+      "keywords": ["documentation", "diagrams", "reports", "pull-request"],
+      "category": "workflow"
+    },
+    {
+      "name": "practice",
+      "source": "./plugins/practice",
+      "description": "Engineering discipline: structured ops sessions, long-task kickoff, and real-browser end-to-end verification.",
+      "version": "1.0.0",
+      "author": { "name": "Wenzhuo Huang" },
+      "keywords": ["workflow", "methodology", "verification", "e2e"],
       "category": "workflow"
     }
   ]

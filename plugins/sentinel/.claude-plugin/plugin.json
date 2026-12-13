@@ -1,0 +1,20 @@
+{
+  "name": "sentinel",
+  "description": "Read-only, evidence-first triage for Kubernetes, EKS and ACK, methodical incident RCA, and Dockerfile audit. Names a root cause instead of dumping logs.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wenzhuo Huang"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/socake/skillforge",
+  "repository": "https://github.com/socake/skillforge",
+  "keywords": [
+    "kubernetes",
+    "eks",
+    "ack",
+    "triage",
+    "incident-response",
+    "rca",
+    "dockerfile"
+  ]
+}
