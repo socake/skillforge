@@ -1,0 +1,19 @@
+{
+  "name": "product",
+  "description": "Product judgment before building: requirement/PRD review that ends in a build / no-build / change call, and systemic product-design review of an existing interface. Decisions first, reasoning second.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Wenzhuo Huang"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/socake/skillforge",
+  "repository": "https://github.com/socake/skillforge",
+  "keywords": [
+    "product-management",
+    "prd",
+    "requirements",
+    "ux-review",
+    "product-design",
+    "design-review"
+  ]
+}

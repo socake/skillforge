@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>skillforge — portable Claude Code skills for DevOps &amp; SRE</title>
-<meta name="description" content="Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. One-command install on any machine." />
+<meta name="description" content="Twenty Claude Code skills for triage, cloud spend, product judgment, engineering discipline and deliverables — packaged as five installable plugins. One-command install on any machine." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0a09'/%3E%3Cpath d='M8 11h16l-4 5H12z' fill='%23f26a2e'/%3E%3Cpath d='M13 18h6v4h-6z' fill='%23f26a2e' opacity='.55'/%3E%3C/svg%3E" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="skillforge — portable Claude Code skills" />
-<meta property="og:description" content="13 DevOps / SRE / cloud / workflow skills for Claude Code, packaged as four installable plugins. One-command install on any machine." />
+<meta property="og:description" content="20 DevOps / SRE / cloud / product / workflow skills for Claude Code, packaged as five installable plugins. One-command install on any machine." />
 <meta property="og:url" content="https://socake.github.io/skillforge/" />
 <meta name="twitter:card" content="summary" />
 <style>
@@ -179,10 +179,10 @@
   <div class="wrap">
     <span class="eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Claude Code · plugin marketplace</span></span>
     <h1><span data-i18n="hero.title1">Forge once.</span><br><span class="grad" data-i18n="hero.title2">Run anywhere.</span></h1>
-    <p class="lead" data-i18n="hero.lead">Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. Versioned, CI-validated, one command on any machine.</p>
+    <p class="lead" data-i18n="hero.lead">Twenty Claude Code skills for triage, cloud spend, product judgment, engineering discipline and deliverables — packaged as five installable plugins. Versioned, CI-validated, one command on any machine.</p>
     <div class="stats">
-      <span class="stat"><b>13</b> <span data-i18n="stat.skills">skills</span></span>
-      <span class="stat"><b>4</b> <span data-i18n="stat.plugins">plugins</span></span>
+      <span class="stat"><b>20</b> <span data-i18n="stat.skills">skills</span></span>
+      <span class="stat"><b>5</b> <span data-i18n="stat.plugins">plugins</span></span>
       <span class="stat"><b>1</b> <span data-i18n="stat.cmd">command to install</span></span>
     </div>
     <div class="cta">
@@ -206,7 +206,7 @@
   <div class="wrap">
     <div class="sec-head">
       <h2 data-i18n="skills.head">Skills</h2>
-      <p data-i18n="skills.sub">Four plugins, thirteen skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.</p>
+      <p data-i18n="skills.sub">Five plugins, twenty skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.</p>
     </div>
     <div id="skills-root"></div>
   </div>
@@ -255,7 +255,8 @@ const PLUGINS = [
   { id:"sentinel", tag_en:"Triage & incident response", tag_zh:"排障与应急" },
   { id:"thrift",   tag_en:"Cost & least privilege",      tag_zh:"成本与最小权限" },
   { id:"craft",    tag_en:"Deliverables",                tag_zh:"交付物" },
-  { id:"practice", tag_en:"Engineering practice",        tag_zh:"工程实践" }
+  { id:"practice", tag_en:"Engineering practice",        tag_zh:"工程实践" },
+  { id:"product",  tag_en:"Product judgment",            tag_zh:"产品判断" }
 ];
 
 const SKILLS = [
@@ -285,12 +286,21 @@ const SKILLS = [
   { p:"craft", n:"pr-describe", chips:["what/why/how","risk","rollback"],
     en:{d:"Turn a diff into a clear, reviewer-friendly PR description — what/why/how, risks, testing, rollback, reviewer notes.", ex:"Write a PR description for my current branch"},
     zh:{d:"把 diff 变成清晰、reviewer 友好的 PR 描述 —— what/why/how、风险、测试、回滚、关注点。", ex:"给我当前分支写一份 PR 描述"} },
+  { p:"craft", n:"pr", chips:["GitLab/GitHub","diff-derived","type template"],
+    en:{d:"Open the PR/MR end-to-end — detect the platform, derive the body from the real diff with a per-type template, show the draft, then create it.", ex:"Open a PR for my current branch"},
+    zh:{d:"端到端开 PR/MR —— 识别平台、从真实 diff 按类型模板生成正文、先出草稿再创建。", ex:"给我当前分支开一个 PR"} },
   { p:"craft", n:"drawio-arch", chips:["architecture","flow","topology","PNG/SVG"],
     en:{d:"End-to-end draw.io diagrams — architecture, flows, topology — rendered to PNG/SVG via the CLI, with a semantic style system.", ex:"Draw an architecture diagram of this system"},
     zh:{d:"端到端用 draw.io 出图 —— 架构/流程/拓扑 —— CLI 渲染 PNG/SVG,带语义化样式体系。", ex:"给这个系统画一张架构图"} },
   { p:"craft", n:"html-report", chips:["single-file","light theme","details","filter"],
     en:{d:"Render a long markdown report into a polished, self-contained HTML onepager — cards, tables, collapsible sections, filter chips.", ex:"Turn this markdown report into a shareable HTML page"},
     zh:{d:"把长 markdown 报告渲染成精致的单文件 HTML —— 卡片、表格、可折叠区、筛选 chip。", ex:"把这份 markdown 报告做成可分享的 HTML 页"} },
+  { p:"craft", n:"visual-atlas", chips:["16 types","single-file","SVG","deep links"],
+    en:{d:"Turn long design or operations docs into one scannable HTML atlas — 16 diagram types, left index, search, deep links, zoom, light/dark.", ex:"Turn these design docs into one atlas page"},
+    zh:{d:"把多份长文档汇总成可扫读的单文件 HTML 图鉴 —— 16 种图型、左目录、搜索、深链、放大、明暗切换。", ex:"把这几份设计文档汇总成一张图"} },
+  { p:"craft", n:"feishu-bot-card", chips:["webhook vs app","card 2.0","four boards"],
+    en:{d:"Send Feishu interactive cards from a bot — alerts, progress and execution boards — and debug cards that render blank by separating webhook bots from app bots.", ex:"Send an alert card to the Feishu group"},
+    zh:{d:"用机器人发飞书交互卡片 —— 告警、进度、执行看板 —— 并按 webhook/app 机器人分型排查卡片不渲染。", ex:"发一张告警卡片到飞书群"} },
 
   { p:"practice", n:"ops-session", chips:["plan","evidence-card","autonomy tiers","lessons"],
     en:{d:"A structured operational-session protocol — Plan→RootCause→Action→Verify→Learn, weak root causes hard-block writes, conclusions cite evidence.", ex:"Start a structured ops session for this production change"},
@@ -301,6 +311,19 @@ const SKILLS = [
   { p:"practice", n:"browser-verify", chips:["CDP","Playwright","console/network","trace"],
     en:{d:"Containerized real-browser e2e verification over CDP — drive a click path, capture console/network, correlate with backend logs, return pass/fail.", ex:"Verify the login flow end-to-end in a real browser"},
     zh:{d:"容器化真实浏览器 e2e 验证(CDP) —— 走点击流程、抓 console/network、关联后端日志,给过/挂结论。", ex:"用真实浏览器端到端验证登录流程"} },
+  { p:"practice", n:"plan-exec", chips:["file clusters","risk-tiered review","ledger"],
+    en:{d:"Execute an approved plan in file clusters, review each diff by risk tier, and keep progress in a ledger so context loss is recoverable.", ex:"Execute this plan"},
+    zh:{d:"按文件簇执行已确认的计划，按 diff 风险分档评审，进度落 ledger，上下文丢失也能续。", ex:"按这个计划开始实施"} },
+  { p:"practice", n:"smart-delegation", chips:["routing","task contract","acceptance"],
+    en:{d:"Decide what to hand to a cheaper worker, write the task contract, budget retries and takeover, and enforce structured acceptance.", ex:"Should I delegate this to a worker model?"},
+    zh:{d:"判断哪些活该派给更便宜的 worker，写任务合同、控重试与接管、做结构化验收。", ex:"这个任务要不要派给 worker 做"} },
+
+  { p:"product", n:"product-review", chips:["build/no-build","prioritize","one-pager"],
+    en:{d:"Turn a messy requirement or PRD into a one-page build / no-build / change call, then the reasoning.", ex:"Should we build this requirement?"},
+    zh:{d:"把混乱的需求/PRD 收敛成一页判断(做/不做/改)，再给理由。", ex:"这个需求要不要做"} },
+  { p:"product", n:"product-design-review", chips:["information architecture","data display","pre-release"],
+    en:{d:"Systemic product/UX review of an existing interface — value, information architecture, data presentation, craft — with coherent alternatives.", ex:"Review this admin console before release"},
+    zh:{d:"对现有界面做系统性产品/UX 评审 —— 价值、信息架构、数据呈现、视觉工艺 —— 给连贯的替代方案。", ex:"上线前严格评审这个后台"} },
 ];
 
 const I18N = {
@@ -308,12 +331,12 @@ const I18N = {
     "nav.skills":"Skills","nav.why":"Why","nav.principles":"Principles",
     "hero.eyebrow":"Claude Code · plugin marketplace",
     "hero.title1":"Forge once.","hero.title2":"Run anywhere.",
-    "hero.lead":"Thirteen Claude Code skills for triage, cloud spend, engineering discipline and deliverables — packaged as four installable plugins. Versioned, CI-validated, one command on any machine.",
+    "hero.lead":"Twenty Claude Code skills for triage, cloud spend, product judgment, engineering discipline and deliverables — packaged as five installable plugins. Versioned, CI-validated, one command on any machine.",
     "stat.skills":"skills","stat.plugins":"plugins","stat.cmd":"command to install",
     "hero.btnGithub":"View on GitHub →","hero.btnSkills":"Browse skills",
     "install.label":"Add the marketplace once, then install any plugin","install.c1":"add the marketplace once","install.c2":"then install whichever plugin you need",
     "copy":"Copy","install":"Install","cardex":"Say this in Claude Code","carddoc":"SKILL.md ↗",
-    "skills.head":"Skills","skills.sub":"Four plugins, thirteen skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.",
+    "skills.head":"Skills","skills.sub":"Five plugins, twenty skills — each vendor-neutral and secret-free, real operational experience distilled into general, repeatable procedure. Install a plugin, or copy a trigger into Claude Code to try it.",
     "why.head":"Why a marketplace, not loose skills",
     "why.1h":"Portable","why.1p":"One command rebuilds everything on a fresh box. No absolute paths.",
     "why.2h":"Versioned & validated","why.2p":"Semver per plugin; CI checks every skill's frontmatter, naming and manifest on each push.",
@@ -330,12 +353,12 @@ const I18N = {
     "nav.skills":"技能","nav.why":"为何","nav.principles":"理念",
     "hero.eyebrow":"Claude Code · 插件市场",
     "hero.title1":"锻造一次。","hero.title2":"随处可用。",
-    "hero.lead":"十三个 Claude Code 技能：排障、云成本、工程纪律与交付物 —— 打包成四个可安装插件。带版本、经 CI 校验,一条命令装到任何机器。",
+    "hero.lead":"二十个 Claude Code 技能：排障、云成本、产品判断、工程纪律与交付物 —— 打包成五个可安装插件。带版本、经 CI 校验,一条命令装到任何机器。",
     "stat.skills":"个技能","stat.plugins":"个插件","stat.cmd":"条命令安装",
     "hero.btnGithub":"在 GitHub 查看 →","hero.btnSkills":"浏览技能",
     "install.label":"先注册市场一次,再按需安装任意插件","install.c1":"注册市场(只需一次)","install.c2":"再安装你需要的插件",
     "copy":"复制","install":"安装","cardex":"在 Claude Code 里这样说","carddoc":"SKILL.md ↗",
-    "skills.head":"技能","skills.sub":"四个插件、十三个技能 —— 每个都厂商中立、不含密钥,把真实运维经验提炼成通用可复用的流程。装一个插件,或复制触发语到 Claude Code 里试。",
+    "skills.head":"技能","skills.sub":"五个插件、二十个技能 —— 每个都厂商中立、不含密钥,把真实运维经验提炼成通用可复用的流程。装一个插件,或复制触发语到 Claude Code 里试。",
     "why.head":"为什么用市场,而不是散装技能",
     "why.1h":"可移植","why.1p":"一条命令在新机器上重建一切,不含任何绝对路径。",
     "why.2h":"带版本 · 经校验","why.2p":"每个插件语义化版本;CI 在每次 push 校验每个技能的 frontmatter、命名和 manifest。",

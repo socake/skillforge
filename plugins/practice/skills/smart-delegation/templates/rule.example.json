@@ -1,0 +1,14 @@
+{
+  "task_type": "implementation",
+  "kind": "require_check",
+  "value": "negative_path",
+  "reason": "根据真实反馈增加同类任务的异常路径验收。",
+  "feedback_ids": [
+    "replace-with-recorded-feedback-id"
+  ],
+  "static_review": {
+    "positive_case": "R06",
+    "counterexample_case": "R01",
+    "result": "pass"
+  }
+}

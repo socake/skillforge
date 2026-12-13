@@ -1,0 +1,21 @@
+{
+  "task_id": "replace-with-real-task-id",
+  "task_type": "implementation",
+  "category": "verification",
+  "source": "user",
+  "user_explicit": true,
+  "summary": "用户指出遗漏失败分支，明确要求以后同类实现增加异常路径验收。",
+  "observations": [
+    "替换为实际观察；不要把示例当作发生过的事实。"
+  ],
+  "evidence_refs": [
+    "替换为本次可核验的去敏证据位置"
+  ],
+  "metrics": {
+    "accepted": null,
+    "latency_seconds": null,
+    "cost_usd": null,
+    "repair_rounds": null
+  },
+  "policy_revision": null
+}

@@ -1,7 +1,7 @@
 {
   "name": "practice",
-  "description": "Engineering discipline for real work: structured ops sessions, long-task kickoff with stop-loss, and real-browser end-to-end verification.",
-  "version": "1.0.0",
+  "description": "Engineering discipline: structured ops sessions, long-task kickoff, plan execution with review gates, worker delegation, and real-browser end-to-end verification.",
+  "version": "1.1.0",
   "author": {
     "name": "Wenzhuo Huang"
   },
@@ -12,6 +12,8 @@
     "workflow",
     "methodology",
     "ops-session",
+    "plan-execution",
+    "delegation",
     "verification",
     "e2e"
   ]

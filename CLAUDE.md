@@ -45,14 +45,15 @@ assistant) are helping develop skills here, follow these rules.
 
 ## Plugin layout
 
-Four plugins, grouped by the job they do:
+Five plugins, grouped by the job they do:
 
 | Plugin | Skills | Scope |
 |--------|--------|-------|
 | `sentinel` | k8s-triage, eks-triage, ack-triage, incident-rca, dockerfile-audit | Triage & incident response |
 | `thrift` | aws-cost-scan, ram-iam-audit | Cost & least privilege |
-| `craft` | html-report, drawio-arch, pr-describe | Deliverables |
-| `practice` | ops-session, task-kickoff, browser-verify | Engineering practice |
+| `craft` | html-report, drawio-arch, pr-describe, pr, visual-atlas, feishu-bot-card | Deliverables |
+| `practice` | ops-session, task-kickoff, browser-verify, plan-exec, smart-delegation | Engineering practice |
+| `product` | product-review, product-design-review | Product judgment |
 
 A new skill goes in the plugin whose scope fits; if none fits, that is a signal
 the plugin taxonomy needs revisiting, not that a fifth plugin should be invented ad hoc.
