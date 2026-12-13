@@ -97,5 +97,5 @@ plugins/<plugin>/                 sentinel · thrift · craft · practice
   skills/<skill>/SKILL.md         a skill (+ optional references/, scripts/)
 scripts/                          install / uninstall / new-skill
 .github/workflows/validate.yml    CI: schema + naming + frontmatter checks
-docs/                             design notes
+docs/                             design notes + diagrams/
 ```
