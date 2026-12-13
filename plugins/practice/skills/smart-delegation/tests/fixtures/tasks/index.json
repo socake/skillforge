@@ -1,0 +1,106 @@
+[
+ {
+  "id": "S1",
+  "tier": "S",
+  "title": "单函数：版本号比较",
+  "files": [
+   "verlib.py"
+  ]
+ },
+ {
+  "id": "S2",
+  "tier": "S",
+  "title": "单函数：人类可读字节数",
+  "files": [
+   "humanize.py"
+  ]
+ },
+ {
+  "id": "S3",
+  "tier": "S",
+  "title": "修 bug：滑动窗口限流器边界错误",
+  "files": [
+   "limiter.py"
+  ]
+ },
+ {
+  "id": "S4",
+  "tier": "S",
+  "title": "单函数：解析 key=value 配置行",
+  "files": [
+   "conf.py"
+  ]
+ },
+ {
+  "id": "M1",
+  "tier": "M",
+  "title": "实现 LRU 缓存（带 TTL）",
+  "files": [
+   "lru.py"
+  ]
+ },
+ {
+  "id": "M2",
+  "tier": "M",
+  "title": "实现 glob 风格模式匹配",
+  "files": [
+   "globmatch.py"
+  ]
+ },
+ {
+  "id": "M3",
+  "tier": "M",
+  "title": "修 bug：CSV 解析器处理不了引号",
+  "files": [
+   "mycsv.py"
+  ]
+ },
+ {
+  "id": "M4",
+  "tier": "M",
+  "title": "实现重试装饰器",
+  "files": [
+   "retry.py"
+  ]
+ },
+ {
+  "id": "L1",
+  "tier": "L",
+  "title": "多文件：事件总线 + 中间件 + 重放",
+  "files": [
+   "bus/__init__.py",
+   "bus/core.py",
+   "bus/middleware.py"
+  ]
+ },
+ {
+  "id": "L2",
+  "tier": "L",
+  "title": "多文件：带依赖解析的任务调度器",
+  "files": [
+   "sched/__init__.py",
+   "sched/graph.py",
+   "sched/runner.py"
+  ]
+ },
+ {
+  "id": "L3",
+  "tier": "L",
+  "title": "多文件：结构化日志查询",
+  "files": [
+   "logq/__init__.py",
+   "logq/parser.py",
+   "logq/query.py"
+  ]
+ },
+ {
+  "id": "L4",
+  "tier": "L",
+  "title": "多文件：差分补丁的生成与应用",
+  "files": [
+   "difflib2/__init__.py",
+   "difflib2/diff.py",
+   "difflib2/patch.py"
+  ]
+ }
+]

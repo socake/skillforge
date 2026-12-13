@@ -6,8 +6,8 @@
     "url": "https://github.com/socake"
   },
   "metadata": {
-    "description": "Skillforge — a portable forge of Claude Code skills: triage, cloud governance, engineering practice and deliverables, packaged as installable plugins. Clone-free install on any machine.",
-    "version": "1.0.0"
+    "description": "Skillforge — a portable forge of Claude Code skills: triage, cost, product judgment, engineering practice and deliverables, packaged as five installable plugins. Clone-free install on any machine.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -15,8 +15,18 @@
       "source": "./plugins/sentinel",
       "description": "Read-only, evidence-first triage for Kubernetes, EKS and ACK, methodical incident RCA, and Dockerfile audit.",
       "version": "1.0.0",
-      "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["devops", "sre", "kubernetes", "eks", "ack", "troubleshooting", "incident-response"],
+      "author": {
+        "name": "Wenzhuo Huang"
+      },
+      "keywords": [
+        "devops",
+        "sre",
+        "kubernetes",
+        "eks",
+        "ack",
+        "troubleshooting",
+        "incident-response"
+      ],
       "category": "workflow"
     },
     {
@@ -24,26 +34,68 @@
       "source": "./plugins/thrift",
       "description": "Cloud cost review and least-privilege IAM/RAM auditing. Read-only; finds waste and over-broad permissions with concrete fixes.",
       "version": "1.0.0",
-      "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["finops", "cost-optimization", "iam", "ram", "cloud-governance"],
+      "author": {
+        "name": "Wenzhuo Huang"
+      },
+      "keywords": [
+        "finops",
+        "cost-optimization",
+        "iam",
+        "ram",
+        "cloud-governance"
+      ],
       "category": "workflow"
     },
     {
       "name": "craft",
       "source": "./plugins/craft",
-      "description": "Deliverables: reviewer-ready PR descriptions, draw.io architecture diagrams, and self-contained HTML reports.",
-      "version": "1.0.0",
-      "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["documentation", "diagrams", "reports", "pull-request"],
+      "description": "Deliverables: PR/MR writeups, draw.io diagrams, HTML reports and atlases, and Feishu interactive cards.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Wenzhuo Huang"
+      },
+      "keywords": [
+        "documentation",
+        "diagrams",
+        "reports",
+        "pull-request",
+        "atlas",
+        "feishu"
+      ],
       "category": "workflow"
     },
     {
       "name": "practice",
       "source": "./plugins/practice",
-      "description": "Engineering discipline: structured ops sessions, long-task kickoff, and real-browser end-to-end verification.",
+      "description": "Engineering discipline: ops sessions, task kickoff, plan execution, worker delegation, and browser e2e verification.",
+      "version": "1.1.0",
+      "author": {
+        "name": "Wenzhuo Huang"
+      },
+      "keywords": [
+        "workflow",
+        "methodology",
+        "plan-execution",
+        "delegation",
+        "verification"
+      ],
+      "category": "workflow"
+    },
+    {
+      "name": "product",
+      "source": "./plugins/product",
+      "description": "Product judgment: requirement and PRD review that ends in a decision, plus systemic product-design review of existing interfaces.",
       "version": "1.0.0",
-      "author": { "name": "Wenzhuo Huang" },
-      "keywords": ["workflow", "methodology", "verification", "e2e"],
+      "author": {
+        "name": "Wenzhuo Huang"
+      },
+      "keywords": [
+        "product-management",
+        "prd",
+        "requirements",
+        "ux-review",
+        "design-review"
+      ],
       "category": "workflow"
     }
   ]

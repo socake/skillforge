@@ -1,0 +1,714 @@
+/*
+ * visual-atlas 单页样式基线。
+ * Token 与 docs/portal-design.md 对齐：字号只用 24/20/16/14/12，
+ * 间距只用 4 的倍数。SVG 内部通过 --atlas-* 变量继承明暗主题，
+ * 因此同一份图不需要为深色模式重新生成。
+ */
+
+:root {
+  color-scheme: light;
+  --atlas-ink: #192e36;
+  --atlas-muted: #526369;
+  --atlas-line: #dce5e2;
+  --atlas-accent: #265f53;
+  --atlas-paper: #ffffff;
+  --atlas-bg: #f2f5f3;
+  --atlas-diagram-bg: #f6f8fb;
+  --atlas-soft: #e5efeb;
+  --atlas-soft-2: #eaf0ed;
+  --atlas-ok: #2f7a52;
+  --atlas-ok-bg: #e6f2ea;
+  --atlas-warn: #a86a12;
+  --atlas-warn-bg: #fbf0dc;
+  --atlas-diff: #b4552f;
+  --atlas-diff-bg: #fbe9e3;
+  --atlas-unknown: #6b7280;
+  --atlas-unknown-bg: #eef0f3;
+  --atlas-db-bg: #f9f3e7;
+  --atlas-db-line: #b7a478;
+  --atlas-ext-bg: #f2edf8;
+  --atlas-ext-line: #a38fb7;
+  --atlas-store-bg: #e8f3f0;
+  --atlas-store-line: #7caaa0;
+  --atlas-node: #ffffff;
+  --atlas-edge-sync: #426288;
+  --atlas-edge-async: #6e63a1;
+  --atlas-edge-data: #337e72;
+  --atlas-edge-control: #a36446;
+  --atlas-edge-danger: #b4552f;
+  --atlas-edge-guide: #a8b4c1;
+  --atlas-edge-default: #71849a;
+  --atlas-shadow: 0 1px 2px rgb(25 46 54 / 6%);
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --atlas-ink: #e6efec;
+  --atlas-muted: #9fb2ae;
+  --atlas-line: #2a3a3d;
+  --atlas-accent: #7fc3b1;
+  --atlas-paper: #162124;
+  --atlas-bg: #0f1719;
+  --atlas-diagram-bg: #111c1f;
+  --atlas-soft: #1b2b2d;
+  --atlas-soft-2: #162325;
+  --atlas-ok: #7fd0a3;
+  --atlas-ok-bg: #173529;
+  --atlas-warn: #e3b25f;
+  --atlas-warn-bg: #3a2d17;
+  --atlas-diff: #f0a184;
+  --atlas-diff-bg: #3b241d;
+  --atlas-unknown: #a9b4c0;
+  --atlas-unknown-bg: #232a31;
+  --atlas-shadow: 0 1px 2px rgb(0 0 0 / 30%);
+  --atlas-db-bg: #3a2f1f;
+  --atlas-db-line: #b7a478;
+  --atlas-ext-bg: #2e2740;
+  --atlas-ext-line: #a38fb7;
+  --atlas-store-bg: #1c3330;
+  --atlas-store-line: #7caaa0;
+  --atlas-node: #162124;
+  --atlas-edge-sync: #8fb4dc;
+  --atlas-edge-async: #b9a8d8;
+  --atlas-edge-data: #7fc3b5;
+  --atlas-edge-control: #d99b6c;
+  --atlas-edge-danger: #e89a80;
+  --atlas-edge-guide: #a8b4c1;
+  --atlas-edge-default: #9fb0c4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--atlas-bg);
+  color: var(--atlas-ink);
+  font: 16px/1.65 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--atlas-accent);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 20;
+  padding: 8px 16px;
+  background: var(--atlas-paper);
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* 顶栏：搜索与主题切换始终可达，深链导航交给侧栏 */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 24px;
+  background: var(--atlas-bg);
+  background: color-mix(in srgb, var(--atlas-bg) 92%, transparent);
+  border-bottom: 1px solid var(--atlas-line);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--atlas-accent);
+  white-space: nowrap;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--atlas-accent);
+  color: var(--atlas-paper);
+  font-size: 14px;
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 520px;
+  margin-left: auto;
+}
+
+.search input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-paper);
+  color: var(--atlas-ink);
+  font-size: 14px;
+}
+
+.search input::placeholder {
+  color: var(--atlas-muted);
+}
+
+.search-status {
+  min-width: 64px;
+  color: var(--atlas-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.ghost-button {
+  padding: 8px 12px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-paper);
+  color: var(--atlas-ink);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.ghost-button:hover {
+  border-color: var(--atlas-accent);
+  color: var(--atlas-accent);
+}
+
+/* 左侧目录 + 主内容；移动端降为单列，目录不遮挡正文 */
+.layout {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.sidebar {
+  position: sticky;
+  top: 80px;
+  align-self: start;
+  max-height: calc(100vh - 104px);
+  overflow: auto;
+  padding: 20px 16px;
+  background: var(--atlas-soft-2);
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+}
+
+.toc-label {
+  margin: 0 8px 8px;
+  color: var(--atlas-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.toc {
+  display: grid;
+  gap: 4px;
+}
+
+.toc a {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 8px;
+  border-radius: 8px;
+  color: var(--atlas-ink);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.toc a:hover {
+  background: var(--atlas-soft);
+}
+
+.toc a.active {
+  background: var(--atlas-soft);
+  color: var(--atlas-accent);
+  font-weight: 700;
+}
+
+.toc a[hidden] {
+  display: none;
+}
+
+.toc-num {
+  color: var(--atlas-muted);
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.sidebar-foot {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 1px solid var(--atlas-line);
+  color: var(--atlas-muted);
+  font-size: 12px;
+}
+
+.main {
+  min-width: 0;
+}
+
+/* 首屏只交代范围，不重复正文 */
+.hero {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--atlas-soft);
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--atlas-accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.hero p {
+  margin: 0;
+  max-width: 760px;
+  color: var(--atlas-muted);
+}
+
+.hero .meta {
+  margin-top: 12px;
+  font-size: 12px;
+}
+
+.chapter {
+  padding: 24px;
+  margin-bottom: 24px;
+  background: var(--atlas-paper);
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  scroll-margin-top: 88px;
+}
+
+.chapter[hidden] {
+  display: none;
+}
+
+.chapter-head {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.chapter-num {
+  color: var(--atlas-accent);
+  font: 14px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.chapter h2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.35;
+}
+
+.chapter .summary {
+  margin: 8px 0 16px;
+  color: var(--atlas-muted);
+  font-size: 14px;
+}
+
+/* 图单独横向滚动：宽图不把整个页面撑出横向滚动条 */
+.figure {
+  margin: 16px 0 24px;
+}
+
+.figure-scroll {
+  overflow-x: auto;
+  padding: 8px;
+  background: var(--atlas-diagram-bg);
+  border: 1px solid var(--atlas-line);
+  border-radius: 12px;
+  overscroll-behavior-x: contain;
+}
+
+.figure-scroll svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-width: 1000px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.figure-hint {
+  margin: 4px 0 0;
+  color: var(--atlas-muted);
+  font-size: 12px;
+}
+
+.annotations {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.note,
+.warn {
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.note {
+  background: var(--atlas-soft-2);
+  border-left: 4px solid var(--atlas-accent);
+}
+
+.warn {
+  background: var(--atlas-warn-bg);
+  border-left: 4px solid var(--atlas-warn);
+}
+
+.note b,
+.warn b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: var(--atlas-muted);
+}
+
+.note p,
+.warn p {
+  margin: 0;
+}
+
+.prose {
+  font-size: 16px;
+}
+
+.prose h3 {
+  margin: 24px 0 8px;
+  font-size: 16px;
+}
+
+.prose p {
+  margin: 8px 0;
+}
+
+.prose ul,
+.prose ol {
+  margin: 8px 0;
+  padding-left: 24px;
+}
+
+.prose code {
+  padding: 4px;
+  background: var(--atlas-soft-2);
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.prose pre {
+  overflow-x: auto;
+  padding: 16px;
+  background: var(--atlas-soft-2);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 24px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--atlas-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: var(--atlas-soft-2);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--atlas-muted);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.empty-state {
+  padding: 24px;
+  color: var(--atlas-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.empty-state[hidden] {
+  display: none;
+}
+
+.page-foot {
+  margin: 8px 0 0;
+  color: var(--atlas-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    flex-wrap: wrap;
+    padding: 12px 16px;
+  }
+
+  .search {
+    order: 3;
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 16px;
+  }
+
+  .sidebar {
+    position: static;
+    max-height: none;
+  }
+
+  .toc {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+
+  .chapter {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand span:last-child {
+    display: none;
+  }
+
+  .chapter h2 {
+    font-size: 20px;
+  }
+}
+
+
+/* 图放大：图注旁的按钮打开全屏 lightbox，不改动原图。 */
+.figure {
+  position: relative;
+}
+
+.figure-zoom {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  padding: 4px 10px;
+  border: 1px solid var(--atlas-line);
+  border-radius: 8px;
+  background: var(--atlas-paper);
+  color: var(--atlas-muted);
+  font-size: 12px;
+  line-height: 20px;
+  cursor: pointer;
+}
+
+.figure-zoom:hover {
+  color: var(--atlas-ink);
+  border-color: var(--atlas-accent);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background: rgba(12, 20, 26, 0.72);
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-body {
+  width: min(1600px, 96vw);
+  max-height: 92vh;
+  overflow: auto;
+  background: var(--atlas-diagram-bg);
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.lightbox-body svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  padding: 6px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+@media print {
+  /* 打印一律用浅色：深色主题下直接打印会得到白底深字不可读的图。 */
+  :root,
+  :root[data-theme="dark"],
+  html[data-theme="dark"] {
+    --atlas-ink: #192e36;
+    --atlas-muted: #526369;
+    --atlas-line: #dce5e2;
+    --atlas-accent: #265f53;
+    --atlas-paper: #ffffff;
+    --atlas-bg: #ffffff;
+    --atlas-diagram-bg: #f6f8fb;
+    --atlas-soft: #e5efeb;
+    --atlas-soft-2: #eaf0ed;
+    --atlas-ok: #2f7a52;
+    --atlas-ok-bg: #e6f2ea;
+    --atlas-warn: #a86a12;
+    --atlas-warn-bg: #fbf0dc;
+    --atlas-diff: #b4552f;
+  --atlas-edge-sync: #426288;
+  --atlas-edge-async: #6e63a1;
+  --atlas-edge-data: #337e72;
+  --atlas-edge-control: #a36446;
+  --atlas-edge-danger: #b4552f;
+  --atlas-edge-guide: #a8b4c1;
+  --atlas-edge-default: #71849a;
+  }
+
+  /* 搜索过滤用 hidden 属性，打印时要恢复全部章节。 */
+  .chapter[hidden] {
+    display: block !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #fff;
+    color: #111;
+  }
+
+  .topbar,
+  .sidebar,
+  .figure-hint,
+  .figure-zoom,
+  .skip-link {
+    display: none;
+  }
+
+  .figure,
+  .annotations,
+  .note,
+  .warn {
+    break-inside: avoid;
+  }
+
+  .layout {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+
+  .chapter {
+    break-inside: avoid;
+    border-color: #ccc;
+    margin-bottom: 16px;
+  }
+
+  .figure-scroll {
+    overflow: visible;
+  }
+
+  .figure-scroll svg {
+    min-width: 0;
+  }
+
+  a[href^="#"] {
+    text-decoration: none;
+    color: inherit;
+  }
+}

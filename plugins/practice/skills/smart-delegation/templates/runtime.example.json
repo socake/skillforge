@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "note": "Documentation only; not an executable MCP or Claude Code configuration.",
+  "controller": {
+    "expected_family": "opus",
+    "observed_model": null,
+    "identity_evidence": null
+  },
+  "worker": {
+    "provider": "deepseek",
+    "adapter": "unconfigured",
+    "tool_name": null,
+    "schema_verified": false,
+    "model_requested": null,
+    "model_observed": null,
+    "identity_evidence": null,
+    "project_data_disclosure_approved": false,
+    "capabilities": {
+      "readonly_enforced": false,
+      "isolated_write": false,
+      "parallel": false,
+      "cancel_confirmed": false
+    },
+    "hard_limits": {
+      "max_turns": null,
+      "timeout_seconds": null,
+      "max_tokens": null
+    }
+  },
+  "checked_at": null
+}
