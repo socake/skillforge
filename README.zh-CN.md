@@ -9,7 +9,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757)](https://code.claude.com/docs/en/plugin-marketplaces)
 [![Validate](https://github.com/socake/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/socake/skillforge/actions/workflows/validate.yml)
 
-**13 个技能 · 4 个插件 · 1 条命令安装。** 🌐 [在线落地页](https://socake.github.io/skillforge/)
+**20 个技能 · 5 个插件 · 1 条命令安装。** 🌐 [在线落地页](https://socake.github.io/skillforge/)
 
 技能(skill)是一组指令文件夹,Claude Code 按需加载,用可复现的方式完成专门任务。这个仓库
 把我的技能打包成正规的 **插件市场(plugin marketplace)** —— 带版本、经 CI 校验、跨机器
@@ -25,8 +25,9 @@ claude plugin marketplace add socake/skillforge
 
 claude plugin install sentinel@skillforge   # K8s / EKS / ACK 排障、根因分析、Dockerfile 审查
 claude plugin install thrift@skillforge     # AWS 成本扫描、IAM / RAM 最小权限审查
-claude plugin install craft@skillforge      # PR 描述、架构图、单文件 HTML 报告
-claude plugin install practice@skillforge   # 运维会话、长任务开场、真实浏览器 e2e 验证
+claude plugin install craft@skillforge      # PR 描述与创建、架构图、HTML 报告与图鉴、飞书卡片
+claude plugin install practice@skillforge   # 运维会话、长任务开场、计划执行、委派、e2e 验证
+claude plugin install product@skillforge    # 需求评审、产品设计评审
 # 重启 Claude Code,然后:  claude plugin list
 ```
 
@@ -56,8 +57,11 @@ claude plugin install practice@skillforge   # 运维会话、长任务开场、�
 | 技能 | 干什么 |
 |------|--------|
 | [`pr-describe`](plugins/craft/skills/pr-describe/SKILL.md) | 把 diff 变成清晰、reviewer 友好的 PR 描述 —— what/why/how、风险、测试、回滚、关注点。 |
+| [`pr`](plugins/craft/skills/pr/SKILL.md) | 端到端开 PR/MR —— 识别 GitLab/GitHub、从真实 diff 生成正文、先出草稿再创建。 |
 | [`drawio-arch`](plugins/craft/skills/drawio-arch/SKILL.md) | 端到端用 draw.io 出图 —— 架构/流程/拓扑 —— CLI 渲染 PNG/SVG,带语义化样式体系。 |
 | [`html-report`](plugins/craft/skills/html-report/SKILL.md) | 把长 markdown 报告渲染成精致的单文件 HTML —— 卡片、表格、可折叠区、筛选 chip。 |
+| [`visual-atlas`](plugins/craft/skills/visual-atlas/SKILL.md) | 把多份长文档汇总成可扫读的单文件 HTML 图鉴 —— 16 种图型、目录、搜索、深链、明暗切换。 |
+| [`feishu-bot-card`](plugins/craft/skills/feishu-bot-card/SKILL.md) | 用机器人发飞书交互卡片(告警、进度、执行看板)，并排查卡片不渲染。 |
 
 ### `practice` — 工程实践
 
@@ -66,6 +70,15 @@ claude plugin install practice@skillforge   # 运维会话、长任务开场、�
 | [`ops-session`](plugins/practice/skills/ops-session/SKILL.md) | 结构化运维会话协议 —— Plan→RootCause→Action→Verify→Learn,弱根因硬阻断写操作、结论必带证据。 |
 | [`task-kickoff`](plugins/practice/skills/task-kickoff/SKILL.md) | 复杂长任务开场协议 —— plan/implement 分离、状态外化、人在环节点、两次失败止损。 |
 | [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | 容器化真实浏览器 e2e 验证(CDP) —— 走点击流程、抓 console/network、关联后端日志,给过/挂结论。 |
+| [`plan-exec`](plugins/practice/skills/plan-exec/SKILL.md) | 按文件簇执行已确认的计划 —— 按 diff 风险分档评审，进度落 ledger，上下文丢失也能续。 |
+| [`smart-delegation`](plugins/practice/skills/smart-delegation/SKILL.md) | 判断哪些活该派给更便宜的 worker，写任务合同、控重试、做结构化验收。 |
+
+### `product` — 产品判断
+
+| 技能 | 干什么 |
+|------|--------|
+| [`product-review`](plugins/product/skills/product-review/SKILL.md) | 把混乱的需求/PRD 收敛成一页判断(做/不做/改)，再给理由。 |
+| [`product-design-review`](plugins/product/skills/product-design-review/SKILL.md) | 对现有界面做系统性产品/UX 评审 —— 价值、信息架构、数据呈现、视觉工艺 —— 给连贯的替代方案。 |
 
 _每个技能都厂商中立、不含密钥。_
 
@@ -91,7 +104,7 @@ $EDITOR plugins/sentinel/skills/my-skill/SKILL.md
 
 ```
 .claude-plugin/marketplace.json   市场入口(列出插件)
-plugins/<plugin>/                 sentinel · thrift · craft · practice
+plugins/<plugin>/                 sentinel · thrift · craft · practice · product
   .claude-plugin/plugin.json      插件清单
   skills/<skill>/SKILL.md         一个技能(可选 references/、assets/)
 scripts/                          install · uninstall · new-skill · validate

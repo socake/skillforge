@@ -24,7 +24,7 @@ The marketplace is the only option where `marketplace add USER/repo` reconstruct
 everything on a fresh machine with no local state. That single property is worth
 the extra manifest files.
 
-## Decision 2 — One marketplace, four plugins grouped by job
+## Decision 2 — One marketplace, plugins grouped by job
 
 The repo root is the *marketplace*; `plugins/<name>/` are the installable units.
 This lets the library grow into themed plugins that users install independently,
@@ -37,8 +37,9 @@ The current split is by **the job a skill does**, not by cloud or by tool:
 |--------|-----|--------|
 | `sentinel` | triage & incident response | k8s / eks / ack triage, incident-rca, dockerfile-audit |
 | `thrift` | cost & least privilege | aws-cost-scan, ram-iam-audit |
-| `craft` | deliverables | pr-describe, drawio-arch, html-report |
-| `practice` | engineering practice | ops-session, task-kickoff, browser-verify |
+| `craft` | deliverables | pr-describe, pr, drawio-arch, html-report, visual-atlas, feishu-bot-card |
+| `practice` | engineering practice | ops-session, task-kickoff, browser-verify, plan-exec, smart-delegation |
+| `product` | product judgment | product-review, product-design-review |
 
 A skill that mixes two jobs (e.g. a verification tool that also writes a report)
 is placed by its *primary* action; the taxonomy stays stable rather than growing

@@ -10,7 +10,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757)](https://code.claude.com/docs/en/plugin-marketplaces)
 [![Validate](https://github.com/socake/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/socake/skillforge/actions/workflows/validate.yml)
 
-**13 skills · 4 plugins · 1 command to install.** 🌐 [Landing page](https://socake.github.io/skillforge/)
+**20 skills · 5 plugins · 1 command to install.** 🌐 [Landing page](https://socake.github.io/skillforge/)
 
 Skills are folders of instructions that Claude Code loads on demand to do
 specialized tasks in a repeatable way. This repo packages mine as a proper
@@ -27,8 +27,9 @@ claude plugin marketplace add socake/skillforge
 
 claude plugin install sentinel@skillforge   # K8s / EKS / ACK triage, incident RCA, Dockerfile audit
 claude plugin install thrift@skillforge     # AWS cost scan, IAM / RAM least-privilege audit
-claude plugin install craft@skillforge      # PR descriptions, architecture diagrams, HTML reports
-claude plugin install practice@skillforge   # ops sessions, long-task kickoff, browser e2e verification
+claude plugin install craft@skillforge      # PRs, diagrams, HTML reports and atlases, Feishu cards
+claude plugin install practice@skillforge   # ops sessions, kickoff, plan execution, delegation, e2e
+claude plugin install product@skillforge    # requirement review, product-design review
 # restart Claude Code, then:  claude plugin list
 ```
 
@@ -59,8 +60,11 @@ Or from a local checkout (for development): `./scripts/install.sh`. Remove with
 | Skill | What it does |
 |-------|--------------|
 | [`pr-describe`](plugins/craft/skills/pr-describe/SKILL.md) | Turn a diff into a clear, reviewer-friendly PR description — what/why/how, risks, testing, rollback, reviewer notes. |
+| [`pr`](plugins/craft/skills/pr/SKILL.md) | Open the PR/MR end-to-end — detect GitLab vs GitHub, derive the body from the real diff, show the draft, then create it. |
 | [`drawio-arch`](plugins/craft/skills/drawio-arch/SKILL.md) | End-to-end draw.io diagrams — architecture, flows, topology — rendered to PNG/SVG via the CLI, with a semantic style system. |
 | [`html-report`](plugins/craft/skills/html-report/SKILL.md) | Render a long markdown report into a polished, self-contained HTML onepager — cards, tables, collapsible sections, filter chips. |
+| [`visual-atlas`](plugins/craft/skills/visual-atlas/SKILL.md) | Turn long design or operations docs into one scannable HTML atlas — 16 diagram types, index, search, deep links, light/dark. |
+| [`feishu-bot-card`](plugins/craft/skills/feishu-bot-card/SKILL.md) | Send Feishu interactive cards from a bot (alerts, progress and execution boards) and debug cards that render blank. |
 
 ### `practice` — engineering practice
 
@@ -69,6 +73,15 @@ Or from a local checkout (for development): `./scripts/install.sh`. Remove with
 | [`ops-session`](plugins/practice/skills/ops-session/SKILL.md) | A structured operational-session protocol — Plan→RootCause→Action→Verify→Learn; weak root causes hard-block writes, conclusions cite evidence. |
 | [`task-kickoff`](plugins/practice/skills/task-kickoff/SKILL.md) | An opening protocol for complex, long tasks — plan/implement split, externalized state, HITL gates, stop-loss after two failures. |
 | [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | Containerized real-browser e2e verification over CDP — drive a click path, capture console/network, correlate with backend logs, return pass/fail. |
+| [`plan-exec`](plugins/practice/skills/plan-exec/SKILL.md) | Execute an approved plan in file clusters — review each diff by risk tier, keep progress in a ledger so context loss is recoverable. |
+| [`smart-delegation`](plugins/practice/skills/smart-delegation/SKILL.md) | Decide what to delegate to a cheaper worker, write the task contract, budget retries, and enforce structured acceptance. |
+
+### `product` — product judgment
+
+| Skill | What it does |
+|-------|--------------|
+| [`product-review`](plugins/product/skills/product-review/SKILL.md) | Turn a messy requirement or PRD into a one-page build / no-build / change call, then the reasoning. |
+| [`product-design-review`](plugins/product/skills/product-design-review/SKILL.md) | Systemic product/UX review of an existing interface — value, information architecture, data presentation, craft — with coherent alternatives. |
 
 _Every skill is vendor-neutral and secret-free._
 
@@ -97,7 +110,7 @@ Design notes and trade-offs: [`docs/design.md`](docs/design.md).
 
 ```
 .claude-plugin/marketplace.json   marketplace entry (lists plugins)
-plugins/<plugin>/                 sentinel · thrift · craft · practice
+plugins/<plugin>/                 sentinel · thrift · craft · practice · product
   .claude-plugin/plugin.json      plugin manifest
   skills/<skill>/SKILL.md         a skill (+ optional references/, assets/)
 scripts/                          install · uninstall · new-skill · validate
