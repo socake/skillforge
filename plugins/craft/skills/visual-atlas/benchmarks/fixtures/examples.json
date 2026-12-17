@@ -1,0 +1,301 @@
+[
+  {
+    "title": "借阅流程",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "读者",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "检索目录",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "借阅登记",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "库存记录",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      }
+    ]
+  },
+  {
+    "title": "文章发布",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "草稿",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "编辑",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "校对",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "发布",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      }
+    ],
+    "layout": {
+      "rows": [
+        [
+          "a",
+          "b"
+        ],
+        [
+          "d",
+          "c"
+        ]
+      ]
+    }
+  },
+  {
+    "title": "图片处理",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "上传",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "解码",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "缩放",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "缩略图",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      }
+    ],
+    "groups": [
+      {
+        "label": "处理阶段",
+        "ids": [
+          "b",
+          "c"
+        ]
+      }
+    ]
+  },
+  {
+    "title": "消息投递",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "提交",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "校验",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "排队",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "投递",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      },
+      {
+        "from": "d",
+        "to": "a",
+        "via": "bottom",
+        "label": "回执",
+        "kind": "async"
+      }
+    ]
+  },
+  {
+    "title": "归档流程",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "采集",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "整理",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "归档",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "索引",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      }
+    ],
+    "layout": {
+      "backbone": [
+        "a",
+        "b",
+        "c"
+      ],
+      "below": {
+        "c": [
+          "d"
+        ]
+      }
+    }
+  },
+  {
+    "title": "报表生成",
+    "subtitle": "示例流程",
+    "nodes": [
+      {
+        "id": "a",
+        "label": "导入",
+        "kind": "external"
+      },
+      {
+        "id": "b",
+        "label": "汇总",
+        "kind": "info"
+      },
+      {
+        "id": "c",
+        "label": "导出",
+        "kind": "store"
+      },
+      {
+        "id": "d",
+        "label": "文件库",
+        "kind": "db"
+      }
+    ],
+    "edges": [
+      {
+        "from": "a",
+        "to": "b",
+        "kind": "sync"
+      },
+      {
+        "from": "b",
+        "to": "c",
+        "kind": "async"
+      },
+      {
+        "from": "c",
+        "to": "d",
+        "kind": "data"
+      }
+    ],
+    "mode": "auto"
+  }
+]

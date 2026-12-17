@@ -7,74 +7,12 @@
 
 :root {
   color-scheme: light;
-  --atlas-ink: #192e36;
-  --atlas-muted: #526369;
-  --atlas-line: #dce5e2;
-  --atlas-accent: #265f53;
-  --atlas-paper: #ffffff;
-  --atlas-bg: #f2f5f3;
-  --atlas-diagram-bg: #f6f8fb;
-  --atlas-soft: #e5efeb;
-  --atlas-soft-2: #eaf0ed;
-  --atlas-ok: #2f7a52;
-  --atlas-ok-bg: #e6f2ea;
-  --atlas-warn: #a86a12;
-  --atlas-warn-bg: #fbf0dc;
-  --atlas-diff: #b4552f;
-  --atlas-diff-bg: #fbe9e3;
-  --atlas-unknown: #6b7280;
-  --atlas-unknown-bg: #eef0f3;
-  --atlas-db-bg: #f9f3e7;
-  --atlas-db-line: #b7a478;
-  --atlas-ext-bg: #f2edf8;
-  --atlas-ext-line: #a38fb7;
-  --atlas-store-bg: #e8f3f0;
-  --atlas-store-line: #7caaa0;
-  --atlas-node: #ffffff;
-  --atlas-edge-sync: #426288;
-  --atlas-edge-async: #6e63a1;
-  --atlas-edge-data: #337e72;
-  --atlas-edge-control: #a36446;
-  --atlas-edge-danger: #b4552f;
-  --atlas-edge-guide: #a8b4c1;
-  --atlas-edge-default: #71849a;
-  --atlas-shadow: 0 1px 2px rgb(25 46 54 / 6%);
+/* theme:light */
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --atlas-ink: #e6efec;
-  --atlas-muted: #9fb2ae;
-  --atlas-line: #2a3a3d;
-  --atlas-accent: #7fc3b1;
-  --atlas-paper: #162124;
-  --atlas-bg: #0f1719;
-  --atlas-diagram-bg: #111c1f;
-  --atlas-soft: #1b2b2d;
-  --atlas-soft-2: #162325;
-  --atlas-ok: #7fd0a3;
-  --atlas-ok-bg: #173529;
-  --atlas-warn: #e3b25f;
-  --atlas-warn-bg: #3a2d17;
-  --atlas-diff: #f0a184;
-  --atlas-diff-bg: #3b241d;
-  --atlas-unknown: #a9b4c0;
-  --atlas-unknown-bg: #232a31;
-  --atlas-shadow: 0 1px 2px rgb(0 0 0 / 30%);
-  --atlas-db-bg: #3a2f1f;
-  --atlas-db-line: #b7a478;
-  --atlas-ext-bg: #2e2740;
-  --atlas-ext-line: #a38fb7;
-  --atlas-store-bg: #1c3330;
-  --atlas-store-line: #7caaa0;
-  --atlas-node: #162124;
-  --atlas-edge-sync: #8fb4dc;
-  --atlas-edge-async: #b9a8d8;
-  --atlas-edge-data: #7fc3b5;
-  --atlas-edge-control: #d99b6c;
-  --atlas-edge-danger: #e89a80;
-  --atlas-edge-guide: #a8b4c1;
-  --atlas-edge-default: #9fb0c4;
+/* theme:dark */
 }
 
 * {
@@ -381,7 +319,7 @@ input:focus-visible {
   display: block;
   width: 100%;
   height: auto;
-  min-width: 1000px;
+  min-width: 0;
   max-width: 1100px;
   margin: 0 auto;
 }
@@ -635,27 +573,7 @@ tbody tr:last-child td {
   :root,
   :root[data-theme="dark"],
   html[data-theme="dark"] {
-    --atlas-ink: #192e36;
-    --atlas-muted: #526369;
-    --atlas-line: #dce5e2;
-    --atlas-accent: #265f53;
-    --atlas-paper: #ffffff;
-    --atlas-bg: #ffffff;
-    --atlas-diagram-bg: #f6f8fb;
-    --atlas-soft: #e5efeb;
-    --atlas-soft-2: #eaf0ed;
-    --atlas-ok: #2f7a52;
-    --atlas-ok-bg: #e6f2ea;
-    --atlas-warn: #a86a12;
-    --atlas-warn-bg: #fbf0dc;
-    --atlas-diff: #b4552f;
-  --atlas-edge-sync: #426288;
-  --atlas-edge-async: #6e63a1;
-  --atlas-edge-data: #337e72;
-  --atlas-edge-control: #a36446;
-  --atlas-edge-danger: #b4552f;
-  --atlas-edge-guide: #a8b4c1;
-  --atlas-edge-default: #71849a;
+/* theme:print */
   }
 
   /* 搜索过滤用 hidden 属性，打印时要恢复全部章节。 */
@@ -711,4 +629,9 @@ tbody tr:last-child td {
     text-decoration: none;
     color: inherit;
   }
+}
+/* theme:appOverrides */
+@media screen and (max-width: 760px) {
+  .lightbox-body svg { min-width: 1000px; }
+  .figure-zoom { position: static; margin: 4px 0 0; }
 }

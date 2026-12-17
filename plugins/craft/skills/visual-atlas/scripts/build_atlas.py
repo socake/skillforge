@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import html as _html
+from styles import stylesheet
 import json
 import re
 import sys
@@ -275,7 +276,7 @@ def build_atlas(manifest: dict, out_path: str) -> str:
         raise TypeError("manifest 必须是 dict")
     chapters = list(manifest.get("chapters", []))
     title = str(manifest.get("title") or "Visual Atlas")
-    css = _CSS_PATH.read_text(encoding="utf-8")
+    css = stylesheet(_CSS_PATH.read_text(encoding="utf-8"))
 
     chapter_parts = []
     figure_counter = 0
