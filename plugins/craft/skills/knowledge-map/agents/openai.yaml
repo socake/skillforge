@@ -1,0 +1,4 @@
+interface:
+  display_name: "交互式知识地图"
+  short_description: "将资料整理成可折叠、逐层下探并保留完整解释的离线思维导图"
+  default_prompt: "请用 $knowledge-map 把我的资料整理成可逐层阅读的知识地图，保留重要解释，交付离线 HTML 和可编辑的 JSON。"

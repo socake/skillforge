@@ -1,0 +1,39 @@
+{
+  "nodes": [
+    {
+      "id": "root", "title": "城市观鸟", "summary": "先记下可观察的事实，再用多条线索核对鸟种。没有把握时可以保留未确定的记录。",
+      "children": ["observe", "record"]
+    },
+    {
+      "id": "observe", "title": "现场观察", "summary": "保持距离，先观察整体轮廓和行为。鸟因人靠近而警戒时，退回原来的位置。",
+      "children": ["shape", "behavior"]
+    },
+    {
+      "id": "shape", "title": "外形线索", "summary": "用熟悉的鸟作大小参照，再记下喙的轮廓和翼上的显著色块。",
+      "children": ["bill", "wing"]
+    },
+    {
+      "id": "bill", "title": "喙的形状", "summary": "从侧面看喙的长短、粗细和曲度。正面可能让长喙显得很短，记录观察角度有助于事后核对。",
+      "related": ["photo"]
+    },
+    {
+      "id": "wing", "title": "翼上的色块", "summary": "分别记下收翅和展翅时看到的颜色与位置。收翅时被遮住的斑纹，飞行时才可能看清。"
+    },
+    {
+      "id": "behavior", "title": "行为记录", "summary": "写下鸟停在哪里、怎样移动、怎样取食。例如“沿树干向上攀爬”比“很活泼”更便于复核。"
+    },
+    {
+      "id": "record", "title": "整理记录", "summary": "把时间、地点和影像记录放在一起，方便之后比对观察条件。",
+      "children": ["place", "photo"]
+    },
+    {
+      "id": "place", "title": "时间与地点", "summary": "记下日期、时段和环境，例如“清晨，公园池塘边的芦苇丛”。公开分享时隐去敏感巢址。"
+    },
+    {
+      "id": "photo", "title": "照片记录", "summary": "在不打扰鸟的前提下，保留能看清侧面和环境的照片。观察条件不佳时，注明看不清的部分。"
+    }
+  ],
+  "maps": [
+    {"id":"field-notes","title":"现场速记","owner":"root","mode":"table","refs":["place","photo","behavior"]}
+  ]
+}

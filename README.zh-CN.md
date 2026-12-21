@@ -9,7 +9,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757)](https://code.claude.com/docs/en/plugin-marketplaces)
 [![Validate](https://github.com/socake/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/socake/skillforge/actions/workflows/validate.yml)
 
-**20 个技能 · 5 个插件 · 1 条命令安装。** 🌐 [在线落地页](https://socake.github.io/skillforge/)
+**21 个技能 · 5 个插件 · 1 条命令安装。** 🌐 [在线落地页](https://socake.github.io/skillforge/)
 
 技能(skill)是一组指令文件夹,Claude Code 按需加载,用可复现的方式完成专门任务。这个仓库
 把我的技能打包成正规的 **插件市场(plugin marketplace)** —— 带版本、经 CI 校验、跨机器
@@ -25,7 +25,7 @@ claude plugin marketplace add socake/skillforge
 
 claude plugin install sentinel@skillforge   # K8s / EKS / ACK 排障、根因分析、Dockerfile 审查
 claude plugin install thrift@skillforge     # AWS 成本扫描、IAM / RAM 最小权限审查
-claude plugin install craft@skillforge      # PR 描述与创建、架构图、HTML 报告与图鉴、飞书卡片
+claude plugin install craft@skillforge      # PR 描述与创建、架构图、HTML 报告与图鉴、知识地图、飞书卡片
 claude plugin install practice@skillforge   # 运维会话、长任务开场、计划执行、委派、e2e 验证
 claude plugin install product@skillforge    # 需求评审、产品设计评审
 # 重启 Claude Code,然后:  claude plugin list
@@ -61,6 +61,7 @@ claude plugin install product@skillforge    # 需求评审、产品设计评审
 | [`drawio-arch`](plugins/craft/skills/drawio-arch/SKILL.md) | 端到端用 draw.io 出图 —— 架构/流程/拓扑 —— CLI 渲染 PNG/SVG,带语义化样式体系。 |
 | [`html-report`](plugins/craft/skills/html-report/SKILL.md) | 把长 markdown 报告渲染成精致的单文件 HTML —— 卡片、表格、可折叠区、筛选 chip。 |
 | [`visual-atlas`](plugins/craft/skills/visual-atlas/SKILL.md) | 把多份长文档汇总成可扫读的单文件 HTML 图鉴 —— 16 种图型、目录、搜索、深链、明暗切换。 |
+| [`knowledge-map`](plugins/craft/skills/knowledge-map/SKILL.md) | 把资料整理成可离线阅读的交互式思维导图，支持多级展开、关联阅读和专题切换。生成时需要 Node.js 20+，同时交付可编辑的 JSON。 |
 | [`feishu-bot-card`](plugins/craft/skills/feishu-bot-card/SKILL.md) | 用机器人发飞书交互卡片(告警、进度、执行看板)，并排查卡片不渲染。 |
 
 ### `practice` — 工程实践

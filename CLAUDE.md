@@ -51,7 +51,7 @@ Five plugins, grouped by the job they do:
 |--------|--------|-------|
 | `sentinel` | k8s-triage, eks-triage, ack-triage, incident-rca, dockerfile-audit | Triage & incident response |
 | `thrift` | aws-cost-scan, ram-iam-audit | Cost & least privilege |
-| `craft` | html-report, drawio-arch, pr-describe, pr, visual-atlas, feishu-bot-card | Deliverables |
+| `craft` | html-report, drawio-arch, pr-describe, pr, visual-atlas, knowledge-map, feishu-bot-card | Deliverables |
 | `practice` | ops-session, task-kickoff, browser-verify, plan-exec, smart-delegation | Engineering practice |
 | `product` | product-review, product-design-review | Product judgment |
 

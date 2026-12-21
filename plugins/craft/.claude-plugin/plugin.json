@@ -1,7 +1,7 @@
 {
   "name": "craft",
-  "description": "Deliverables: PR/MR writeups, draw.io architecture diagrams, single-file HTML reports and atlases, and Feishu interactive cards.",
-  "version": "1.2.0",
+  "description": "Deliverables: PR/MR writeups, draw.io architecture diagrams, single-file HTML reports and atlases, interactive knowledge maps, and Feishu interactive cards.",
+  "version": "1.3.0",
   "author": {
     "name": "Wenzhuo Huang"
   },
@@ -15,6 +15,7 @@
     "drawio",
     "html-report",
     "atlas",
+    "knowledge-map",
     "feishu"
   ]
 }

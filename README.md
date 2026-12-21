@@ -10,7 +10,7 @@
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin%20marketplace-d97757)](https://code.claude.com/docs/en/plugin-marketplaces)
 [![Validate](https://github.com/socake/skillforge/actions/workflows/validate.yml/badge.svg)](https://github.com/socake/skillforge/actions/workflows/validate.yml)
 
-**20 skills · 5 plugins · 1 command to install.** 🌐 [Landing page](https://socake.github.io/skillforge/)
+**21 skills · 5 plugins · 1 command to install.** 🌐 [Landing page](https://socake.github.io/skillforge/)
 
 Skills are folders of instructions that Claude Code loads on demand to do
 specialized tasks in a repeatable way. This repo packages mine as a proper
@@ -27,7 +27,7 @@ claude plugin marketplace add socake/skillforge
 
 claude plugin install sentinel@skillforge   # K8s / EKS / ACK triage, incident RCA, Dockerfile audit
 claude plugin install thrift@skillforge     # AWS cost scan, IAM / RAM least-privilege audit
-claude plugin install craft@skillforge      # PRs, diagrams, HTML reports and atlases, Feishu cards
+claude plugin install craft@skillforge      # PRs, diagrams, HTML reports, atlases, knowledge maps, Feishu cards
 claude plugin install practice@skillforge   # ops sessions, kickoff, plan execution, delegation, e2e
 claude plugin install product@skillforge    # requirement review, product-design review
 # restart Claude Code, then:  claude plugin list
@@ -64,6 +64,7 @@ Or from a local checkout (for development): `./scripts/install.sh`. Remove with
 | [`drawio-arch`](plugins/craft/skills/drawio-arch/SKILL.md) | End-to-end draw.io diagrams — architecture, flows, topology — rendered to PNG/SVG via the CLI, with a semantic style system. |
 | [`html-report`](plugins/craft/skills/html-report/SKILL.md) | Render a long markdown report into a polished, self-contained HTML onepager — cards, tables, collapsible sections, filter chips. |
 | [`visual-atlas`](plugins/craft/skills/visual-atlas/SKILL.md) | Turn long design or operations docs into one scannable HTML atlas — 16 diagram types, index, search, deep links, light/dark. |
+| [`knowledge-map`](plugins/craft/skills/knowledge-map/SKILL.md) | Turn notes into an offline, interactive mind map with expandable branches, linked explanations, topic views and editable JSON. Requires Node.js 20+ to build. |
 | [`feishu-bot-card`](plugins/craft/skills/feishu-bot-card/SKILL.md) | Send Feishu interactive cards from a bot (alerts, progress and execution boards) and debug cards that render blank. |
 
 ### `practice` — engineering practice

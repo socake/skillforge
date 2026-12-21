@@ -37,7 +37,7 @@ The current split is by **the job a skill does**, not by cloud or by tool:
 |--------|-----|--------|
 | `sentinel` | triage & incident response | k8s / eks / ack triage, incident-rca, dockerfile-audit |
 | `thrift` | cost & least privilege | aws-cost-scan, ram-iam-audit |
-| `craft` | deliverables | pr-describe, pr, drawio-arch, html-report, visual-atlas, feishu-bot-card |
+| `craft` | deliverables | pr-describe, pr, drawio-arch, html-report, visual-atlas, knowledge-map, feishu-bot-card |
 | `practice` | engineering practice | ops-session, task-kickoff, browser-verify, plan-exec, smart-delegation |
 | `product` | product judgment | product-review, product-design-review |
 
