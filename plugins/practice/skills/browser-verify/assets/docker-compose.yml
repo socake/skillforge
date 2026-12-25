@@ -1,18 +1,22 @@
+name: browser-verify
 services:
   browser-verify:
-    build: .
-    image: browser-verify:latest
-    container_name: browser-verify
-    restart: unless-stopped
-    shm_size: 2gb        # chromium's default /dev/shm 64MB is too small; give it 2G
+    build:
+      context: .
+      args:
+        - BV_DESKTOP_BASE
+        - BV_CHROME_ARCHIVE
+    platform: linux/amd64
+    shm_size: 2gb
+    secrets:
+      - vnc_password
     ports:
-      - "6080:6080"      # noVNC web UI
-      - "5900:5900"      # raw VNC (optional)
-      - "9222:9222"      # Chrome DevTools Protocol
+      - "127.0.0.1:${BV_VNC_PORT:-6080}:6080"
+      - "127.0.0.1:${BV_CDP_PORT:-9222}:9222"
     volumes:
-      - ./profile:/profile       # persist cookies/localStorage/IndexedDB
-      - ./supervisord.conf:/etc/supervisor/conf.d/browser-verify.conf:ro  # tweak flags without rebuilding
-    environment:
-      - TZ=UTC
-    # allocate a pseudo-tty so chromium output stays clean
-    tty: true
+      - profile:/profile
+volumes:
+  profile:
+secrets:
+  vnc_password:
+    file: ./.secrets/vnc_password

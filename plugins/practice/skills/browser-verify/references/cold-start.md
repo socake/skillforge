@@ -1,92 +1,43 @@
-# Cold start: bring up the browser container on a fresh host
+# Install and upgrade
 
-For when the container directory doesn't exist yet, or you're moving to another Linux
-host and starting from zero.
+Run from the skill directory on Linux or macOS with Python 3.10+ and venv. On minimal Linux hosts install the system libraries required by Playwright Chromium first. Run the installer again after updating the skill. It creates a private virtual environment, installs dependencies, downloads the local Chromium headless shell and runs a browser check.
 
-## Prerequisites
-
-- Linux (tested on Ubuntu/Debian; other distros work the same way)
-- Docker + docker compose v2 (`docker compose version` works)
-- Disk > 3GB (the Playwright/Python base image is ~2.5GB)
-- Memory > 2GB (idle Chromium ~280MB; many tabs push past 2GB)
-
-## Steps
-
-```bash
-# 1. Pick a directory
-TARGET="${BROWSER_DIR:-$HOME/browser-verify}"
-mkdir -p "$TARGET" && cd "$TARGET"
-
-# 2. Copy the assets shipped with this skill (adjust the source path to where the
-#    skill is installed)
-SKILL_ASSETS="<path-to>/practice/skills/browser-verify/assets"
-cp "$SKILL_ASSETS"/{Dockerfile,docker-compose.yml,supervisord.conf,entrypoint.sh} .
-cp -r "$SKILL_ASSETS/scripts" .
-chmod +x entrypoint.sh
-
-# 3. Init the profile dir + a VNC password
-mkdir -p profile
-docker run --rm -v "$(pwd)/profile":/profile -it ubuntu:22.04 bash -c '
-  apt-get update -qq && apt-get install -y -qq x11vnc &&
-  x11vnc -storepasswd "change-me-$(date +%s)" /profile/.vncpasswd
-'
-# Replace the password above with your own and note it down (needed for noVNC login)
-
-# 4. Build + start
-docker compose up -d --build
-
-# 5. Wait ~30s for the first Chromium launch, then verify
-docker exec browser-verify supervisorctl -c /etc/supervisor/conf.d/browser-verify.conf status
-# expect xvfb / fluxbox / x11vnc / novnc / chromium / cdp-bridge all RUNNING
-
-curl -s http://127.0.0.1:9222/json/version | head -3
-# expect {"Browser":"Chrome/...","Protocol-Version":"1.3", ...}
+```sh
+./install.sh
+./bv test demo
+./bv --help
 ```
 
-## Wire up Playwright
+Override BV_VENV, BV_STATE or BV_OUT to isolate dependencies, named sessions and reports. Use absolute private paths. Defaults are ~/.local/share/browser-verify/venv, ~/.local/share/browser-verify and ~/browser-verify-output/v2. Keep the state path short enough for Unix sockets.
 
-If you drive the browser through the Playwright MCP server, point it at the CDP
-endpoint once (user scope, picked up by new sessions):
+## Optional visible desktop
 
-```bash
-claude mcp add playwright -s user -- npx -y @playwright/mcp@latest --cdp-endpoint=http://127.0.0.1:9222
-claude mcp list | grep playwright   # expect ✓ Connected
+Use Docker Compose v2 with Linux amd64 containers. Start from the same directory.
+
+```sh
+./desktop.sh start
+./bv --engine cdp doctor
+./bv --engine cdp test demo
+./desktop.sh status
+./desktop.sh stop
 ```
 
-New sessions can then call the `mcp__playwright__browser_*` tools directly instead of
-hand-writing Python. If you don't use the MCP, the scripts in `assets/scripts/` drive
-CDP directly with `playwright.sync_api`.
+Open [noVNC](http://127.0.0.1:6080/vnc.html?autoconnect=1&resize=scale) while a named CDP session is active. The 2560×1440 desktop uses Chrome for Testing 159.0.8154.112. The local engine uses the version paired with Playwright. Set BV_VNC_PORT and BV_CDP_PORT to change host ports and set CDP to the matching endpoint. The default desktop profile persists in a Compose volume. Automated contexts are isolated and start signed out.
 
-## First login to the target system
+Run `./desktop.sh upgrade` to rebuild and replace the desktop after an update. End active sessions first. The Dockerfile pins the download and verifies SHA-256. For offline builds export a compatible prebuilt desktop via the BV_DESKTOP_BASE build argument and an official archive in assets via BV_CHROME_ARCHIVE=chrome-linux64.zip. Keep the archive out of Git.
 
-```bash
-# host has a display:
-xdg-open "http://127.0.0.1:6080/vnc.html?autoconnect=true&password=<your-vnc-password>"
+The first start writes a random VNC password to assets/.secrets/vnc_password (owner-only). Enter it in noVNC using a private credential channel. Keep it out of logs and version control. VNC authentication alone does not secure CDP. The container runs Chrome with its sandbox disabled. Use a disposable isolated host for trusted targets. Do not expose the desktop or unauthenticated debugging ports beyond loopback, mount credentials or use a personal browser profile. The container can reach services available to its network. A Docker URL using localhost refers to the container.
 
-# headless host: tunnel noVNC over SSH
-ssh -L 6080:127.0.0.1:6080 <host>
-# then open http://127.0.0.1:6080/ locally
+## Existing remote browser
+
+Forward a trusted host's loopback CDP and optional noVNC ports through an authorized connection, for example:
+
+```sh
+ssh -N -L 127.0.0.1:9222:127.0.0.1:9222 -L 127.0.0.1:6080:127.0.0.1:6080 "$BROWSER_HOST"
 ```
 
-Log in to the target system inside the container's Chromium through noVNC. The login
-state lands in `./profile/` and is reused by every subsequent run.
+In a second terminal set `export CDP=http://127.0.0.1:9222`. This selects CDP by default. Use `BV_ENGINE=cdp ./install.sh` to skip the local browser download. Explicit `--engine auto` allows fallback to local Chromium. Check the engine in every report.
 
-## Capacity & resource limits
+## Migration
 
-- Chromium launch flags in `supervisord.conf` cap memory:
-  `--renderer-process-limit=4` + `--js-flags=--max-old-space-size=512` +
-  `--disk-cache-size=52428800` + `--process-per-site`.
-- When tabs pile up, run `python3 scripts/gc.py --keep-url <url-to-keep>` to reclaim.
-
-## Known boundaries (read before moving hosts)
-
-- **CDP binds to `127.0.0.1`.** Recent Chrome forces `--remote-debugging-port` onto
-  loopback; `supervisord.conf` uses `socat` to forward the container's external
-  9222 → internal 9223, but a *remote* host calling `connect_over_cdp("http://host:9222")`
-  still won't connect (Chrome advertises a 127.0.0.1 ws address). To drive it from
-  another machine, SSH in first.
-- **Don't share the profile across concurrent drivers.** It's a single Chromium
-  instance; two sessions driving the same Chrome interrupt each other's tabs. For
-  parallelism, run a second container with its own profile on different ports.
-- **noVNC is bare VNC.** Keep it on localhost / a private network — don't expose it
-  publicly.
+Older Compose deployments may publish raw VNC and bind all interfaces. Stop the old service before switching. Preserve its profile separately. The new project uses a named volume and loopback ports. Legacy scripts under assets/scripts use the same Python dependencies. capture_har.py writes sanitized timing JSON, not a full HAR. gc.py lists sessions and no longer clears global tabs.

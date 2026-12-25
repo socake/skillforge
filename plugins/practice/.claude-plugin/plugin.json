@@ -1,7 +1,7 @@
 {
   "name": "practice",
   "description": "Engineering discipline: structured ops sessions, long-task kickoff, plan execution with review gates, worker delegation, and real-browser end-to-end verification.",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": {
     "name": "Wenzhuo Huang"
   },

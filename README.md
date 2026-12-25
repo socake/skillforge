@@ -73,7 +73,7 @@ Or from a local checkout (for development): `./scripts/install.sh`. Remove with
 |-------|--------------|
 | [`ops-session`](plugins/practice/skills/ops-session/SKILL.md) | A structured operational-session protocol — Plan→RootCause→Action→Verify→Learn; weak root causes hard-block writes, conclusions cite evidence. |
 | [`task-kickoff`](plugins/practice/skills/task-kickoff/SKILL.md) | An opening protocol for complex, long tasks — plan/implement split, externalized state, HITL gates, stop-loss after two failures. |
-| [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | Containerized real-browser e2e verification over CDP — drive a click path, capture console/network, correlate with backend logs, return pass/fail. |
+| [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | Verify real browser flows locally or over CDP. Compare UI and API values, review 4K visual diffs, correlate logs and run CI suites. [Demo](plugins/practice/skills/browser-verify/README.md) |
 | [`plan-exec`](plugins/practice/skills/plan-exec/SKILL.md) | Execute an approved plan in file clusters — review each diff by risk tier, keep progress in a ledger so context loss is recoverable. |
 | [`smart-delegation`](plugins/practice/skills/smart-delegation/SKILL.md) | Decide what to delegate to a cheaper worker, write the task contract, budget retries, and enforce structured acceptance. |
 

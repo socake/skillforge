@@ -1,0 +1,6 @@
+assets/chrome-linux64.zip
+assets/profile/
+assets/.secrets/
+assets/.env
+__pycache__/
+.venv/

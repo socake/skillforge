@@ -1,0 +1,6 @@
+**
+!Dockerfile
+!apps
+!supervisord.conf
+!entrypoint.sh
+!chrome-linux64.zip

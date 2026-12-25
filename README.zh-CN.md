@@ -70,7 +70,7 @@ claude plugin install product@skillforge    # 需求评审、产品设计评审
 |------|--------|
 | [`ops-session`](plugins/practice/skills/ops-session/SKILL.md) | 结构化运维会话协议 —— Plan→RootCause→Action→Verify→Learn,弱根因硬阻断写操作、结论必带证据。 |
 | [`task-kickoff`](plugins/practice/skills/task-kickoff/SKILL.md) | 复杂长任务开场协议 —— plan/implement 分离、状态外化、人在环节点、两次失败止损。 |
-| [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | 容器化真实浏览器 e2e 验证(CDP) —— 走点击流程、抓 console/network、关联后端日志,给过/挂结论。 |
+| [`browser-verify`](plugins/practice/skills/browser-verify/SKILL.md) | 用本地浏览器或远端 CDP 验收页面，核对界面与 API 数据，查看 4K 视觉差异，关联后端日志并执行 CI 回归。 [Demo](plugins/practice/skills/browser-verify/README.md) |
 | [`plan-exec`](plugins/practice/skills/plan-exec/SKILL.md) | 按文件簇执行已确认的计划 —— 按 diff 风险分档评审，进度落 ledger，上下文丢失也能续。 |
 | [`smart-delegation`](plugins/practice/skills/smart-delegation/SKILL.md) | 判断哪些活该派给更便宜的 worker，写任务合同、控重试、做结构化验收。 |
 

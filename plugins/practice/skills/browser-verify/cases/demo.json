@@ -1,0 +1,1 @@
+{"name":"demo","suite":"smoke","fixture":true,"url":"https://bv.invalid/","ready":"#count","steps":[{"api":"#count","path":"/api/jobs","field":"count"},{"click":"#show"},{"text":"p","value":"Running"}]}

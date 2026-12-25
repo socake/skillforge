@@ -1,0 +1,6 @@
+[app] (name=.*) (class=.*)
+  [Deco]        {NONE}
+  [Position]    (UPPERLEFT)     {0 0}
+  [Dimensions]  {2560 1440}
+  [Maximized]   {yes}
+[end]
